@@ -1,321 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Zero-Sorry Research — Formal Mathematics &amp; Reproducible Proofs</title>
-  <meta name="description" content="Independent formal mathematics, Lean 4 proofs (0 sorry), and exact symbolic/computational verification by David Robinson." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-Sorry Research: Formal Mathematics &amp; Reproducible Proofs</title>
+  <meta name="description" content="Independent formal mathematics, Lean 4 proofs (0 sorry), and exact symbolic/computational verification.">
+  <meta name="author" content="Zero-Sorry Research">
+  <meta name="theme-color" content="#FAFBFF">
+  <link rel="canonical" href="https://zerosorry.org/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Cpath%20d='M-25%20-25H25V25H-25V5H0V-5H-25Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect%20width='100'%20height='100'%20fill='%231B335A'/%3E%3Cpath%20fill='%23FAFBFF'%20d='M20%2032V20H80V24.242640687L30.242640687%2074H74V68H80V80H20V75.757359313L69.757359313%2026H26V32Z'/%3E%3Cg%20transform='translate(50%2050)%20rotate(-45)'%20fill='none'%3E%3Cpath%20stroke='%231B335A'%20stroke-width='9'%20d='M10.5%20-14A17.5%2017.5%200%200%201%2010.5%2014'/%3E%3Ccircle%20r='17.5'%20stroke='%2340F2D2'%20stroke-width='5'%20clip-path='url(%23c)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zero-Sorry Research">
+  <meta property="og:title" content="Zero-Sorry Research: Formal Mathematics &amp; Reproducible Proofs">
+  <meta property="og:description" content="Independent formal mathematics, Lean 4 proofs (0 sorry), and exact symbolic/computational verification.">
+  <meta property="og:url" content="https://zerosorry.org/">
+  <meta name="twitter:card" content="summary">
+  <script>try{if(localStorage.getItem("zs-theme")==="night")document.documentElement.setAttribute("data-theme","night")}catch(e){}</script>
   <style>
-    :root {
-      --bg: #0b0e14;
-      --surface: #121722;
-      --surface-2: #182030;
-      --border: #263147;
-      --text: #e8edf5;
-      --muted: #9aa7bd;
-      --accent: #5eead4;
-      --accent-dim: rgba(94, 234, 212, 0.12);
-      --warn: #fbbf24;
-      --warn-dim: rgba(251, 191, 36, 0.12);
-      --link: #7dd3fc;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top right, #132033 0%, var(--bg) 52%);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    .wrap {
-      max-width: 940px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-      margin-bottom: 2.25rem;
-    }
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
-    }
-    h1 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      line-height: 1.15;
-      margin: 0 0 0.9rem;
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 68ch;
-      margin: 0 0 1.25rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      font-family: var(--mono);
-      font-size: 0.85rem;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-    .pillar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-    }
-    .pillar h3 {
-      margin: 0 0 0.35rem;
-      font-size: 0.92rem;
-      font-family: var(--mono);
-      color: var(--accent);
-    }
-    .pillar p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .section-title {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 1rem;
-    }
-    .paper-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.6rem 1.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .paper-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 0.85rem;
-    }
-    .badge {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-    }
-    .badge-lean {
-      background: var(--accent-dim);
-      color: var(--accent);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-    }
-    .badge-symbolic {
-      background: var(--warn-dim);
-      color: var(--warn);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-    .date {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .paper-card h2 {
-      font-family: var(--serif);
-      font-size: 1.38rem;
-      line-height: 1.3;
-      margin: 0 0 0.45rem;
-    }
-    .paper-card h2 a { color: var(--text); }
-    .authors {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 0 0 0.9rem;
-    }
-    .summary {
-      margin: 0 0 1rem;
-      font-size: 0.98rem;
-    }
-    .honesty-box {
-      background: var(--surface-2);
-      border-left: 3px solid var(--accent);
-      padding: 0.7rem 0.95rem;
-      border-radius: 6px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.15rem;
-    }
-    .metric {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      background: #0d131d;
-      border: 1px solid var(--border);
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
-      color: var(--text);
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.9rem;
-    }
-    .btn {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      padding: 0.45rem 0.85rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #071117;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .btn-primary:hover { text-decoration: none; opacity: 0.92; }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-    .cite-box {
-      margin-top: 0.6rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .cite-box summary {
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--link);
-    }
-    .repro-cmd {
-      margin: 0.65rem 0 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-    }
-    pre {
-      background: #080b10;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--text);
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 3rem;
-      padding-top: 1.4rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-  </style>
+:root {
+  color-scheme: light;
+  --field: #FAFBFF; --surface: #FFFFFF; --surface-2: #F2F5FC; --hairline: #DCE3F0;
+  --ink: #1B335A; --ink-2: #4A5D7A; --on-ink: #FAFBFF;
+  --accent: #008F84; --accent-ink: #006B63;
+  --seal: #1B335A; --seal-ink: #40F2D2;
+  --plate: #1B335A; --plate-ink: #FAFBFF; --plate-2: #C9D5EA; --plate-accent: #40F2D2;
+  --plate-on-accent: #1B335A; --plate-line: #3A5687;
+  --rule: #1B335A; --trace: #008F84; --bar: rgba(250, 251, 255, 0.9);
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --field: #0E1B33; --surface: #14274A; --surface-2: #1B335A; --hairline: #2F4A78;
+  --ink: #FAFBFF; --ink-2: #B9C6DD; --on-ink: #1B335A;
+  --accent: #40F2D2; --accent-ink: #40F2D2;
+  --seal: #40F2D2; --seal-ink: #1B335A;
+  --rule: #C4D1E9; --trace: #40F2D2; --bar: rgba(14, 27, 51, 0.9);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--field); color: var(--ink);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+[hidden] { display: none !important; }
+::selection { background: #40F2D2; color: #1B335A; }
+a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+code { font-family: var(--mono); font-size: 0.94em; }
+var { font-family: var(--serif); font-style: italic; }
+.wrap { width: 100%; max-width: 74rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3.5rem); }
+.skip {
+  position: absolute; left: -999rem; top: 0.75rem; z-index: 20; padding: 0.6rem 0.9rem;
+  background: var(--ink); color: var(--on-ink); font-size: 0.85rem; text-decoration: none; border-radius: 2px;
+}
+.skip:focus { left: 1rem; }
+
+/* Top bar */
+.bar {
+  position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.bar-in { display: flex; align-items: center; gap: 0.75rem 1.75rem; min-height: 3.75rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; margin-right: auto; color: var(--ink); text-decoration: none; }
+.brand svg { display: block; width: 2.25rem; height: 2.25rem; border-radius: 3px; }
+.brand-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.bar-nav { display: flex; gap: 1.6rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; }
+.bar-nav a { color: var(--ink-2); text-decoration: none; padding: 0.5rem 0; }
+.bar-nav a:hover { color: var(--ink); }
+.theme { display: inline-flex; padding: 2px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--surface); }
+.theme button {
+  font: inherit; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2;
+  padding: 0.36rem 0.72rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.theme button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "mark art" "text art";
+  column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  padding-top: clamp(2.75rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+.wordmark {
+  grid-area: mark; margin: 0; font-family: var(--serif); font-weight: 600; white-space: nowrap;
+  font-size: clamp(3.1rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.025em;
+}
+.hero-art { grid-area: art; align-self: center; margin: 0; }
+.engraving { display: block; width: 100%; height: auto; }
+.engraving .rulings { stroke: var(--rule); }
+.engraving .trace { stroke: var(--trace); }
+.hero-art figcaption {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0.2rem 0.9rem;
+  margin-top: 0.85rem; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-2);
+}
+.hero-art .eq { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0; color: var(--ink); white-space: nowrap; }
+.hero-text { grid-area: text; padding-top: clamp(1.5rem, 3vw, 2.25rem); }
+.lead { margin: 0 0 0.9rem; font-family: var(--serif); font-size: clamp(1.2rem, 1.85vw, 1.42rem); line-height: 1.45; text-wrap: pretty; }
+.sub { margin: 0 0 1.75rem; max-width: 34rem; font-size: 0.96rem; color: var(--ink-2); text-wrap: pretty; }
+.contact { list-style: none; margin: 0; padding: 0; max-width: 30rem; border-top: 1px solid var(--ink); }
+.contact li {
+  display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: baseline; gap: 0.75rem;
+  padding: 0.58rem 0; border-bottom: 1px solid var(--hairline);
+}
+.k { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-2); }
+.contact a { font-family: var(--mono); font-size: 0.86rem; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.contact a:hover { color: var(--accent-ink); text-decoration: underline; }
+
+/* Sections */
+.sec-grid {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: clamp(2rem, 5vw, 4.5rem);
+  padding-top: clamp(2rem, 4vw, 2.75rem); padding-bottom: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--ink);
+}
+.sec-head { position: sticky; top: 5.25rem; align-self: start; }
+.sec-no { margin: 0 0 0.9rem; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; color: var(--accent-ink); }
+.sec-head h2 {
+  margin: 0 0 0.85rem; font-family: var(--serif); font-weight: 600; font-size: clamp(1.6rem, 2.5vw, 2rem);
+  line-height: 1.14; letter-spacing: -0.012em; text-wrap: balance;
+}
+.sec-note { margin: 0; max-width: 24rem; font-size: 0.92rem; color: var(--ink-2); text-wrap: pretty; }
+.sec, .release { scroll-margin-top: 4.5rem; }
+
+/* Research releases */
+.toc { list-style: none; margin: 0 0 2.75rem; padding: 0; border-top: 1px solid var(--hairline); counter-reset: toc; }
+.toc li { counter-increment: toc; border-bottom: 1px solid var(--hairline); }
+.toc a {
+  display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 0.5rem; align-items: baseline;
+  padding: 0.7rem 0; color: var(--ink); text-decoration: none;
+}
+.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 0.74rem; color: var(--accent-ink); }
+.toc-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.toc a:hover .toc-title { text-decoration: underline; text-decoration-thickness: 1px; }
+.toc-meta { grid-column: 2; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); }
+.release { margin: 0 0 3.5rem; border-bottom: 1px solid var(--hairline); }
+.release:last-child { margin-bottom: 0; }
+.release-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0 0 1.15rem; }
+.tier {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.38rem 0.7rem;
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3;
+  color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 2px;
+}
+.tier::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border: 0.13rem solid currentColor; border-radius: 50%; }
+.tier.badge-lean { color: var(--seal-ink); background: var(--seal); border-color: var(--seal); }
+.tier.badge-lean::before { background: currentColor; }
+.stamp { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); }
+.release-title {
+  margin: 0 0 0.7rem; font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance;
+}
+.release-title a { color: var(--ink); text-decoration: none; }
+.release-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--accent); }
+.byline { margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--ink-2); }
+.byline a { font-family: var(--mono); font-size: 0.82rem; }
+.summary { margin: 0 0 1.35rem; max-width: 44rem; font-family: var(--serif); font-size: 1.08rem; line-height: 1.62; text-wrap: pretty; }
+.metrics { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; padding: 0; }
+.metrics li {
+  padding: 0.32rem 0.6rem; font-family: var(--mono); font-size: 0.76rem; line-height: 1.4;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 2px;
+}
+.boundary { margin: 0 0 1.5rem; max-width: 46rem; padding: 1rem 1.15rem 1.05rem; background: var(--surface-2); border-left: 3px solid var(--accent); }
+.boundary-symbolic { padding-left: 1.05rem; background: transparent; border: 1px solid var(--hairline); border-left: 3px double var(--ink); }
+.boundary p { margin: 0; }
+.boundary .k { display: block; margin-bottom: 0.4rem; }
+.boundary .boundary-tier { margin-bottom: 0.4rem; font-family: var(--serif); font-size: 1.04rem; font-weight: 600; line-height: 1.35; }
+.boundary-note { font-size: 0.92rem; line-height: 1.58; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.5rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.05rem;
+  font-size: 0.84rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; text-align: center; text-decoration: none;
+  color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 2px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--surface-2); }
+.btn-primary { color: var(--on-ink); background: var(--ink); }
+.btn-primary:hover { color: var(--on-ink); background: var(--ink-2); border-color: var(--ink-2); }
+.btn-mono { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
+.btn-report { color: var(--accent-ink); border-color: var(--accent); }
+.drawer { border-top: 1px solid var(--hairline); }
+.drawer summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; cursor: pointer; list-style: none;
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.drawer summary::-webkit-details-marker { display: none; }
+.drawer summary::after { content: "+"; font-family: var(--mono); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--accent-ink); }
+.drawer[open] summary::after { content: "\2212"; }
+.drawer summary:hover { color: var(--accent-ink); }
+.drawer-body { display: grid; gap: 1rem; padding: 0.15rem 0 1.4rem; }
+.plate { min-width: 0; color: var(--plate-ink); background: var(--plate); border-radius: 3px; overflow: hidden; }
+.plate-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.6rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.95rem; border-bottom: 1px solid var(--plate-line);
+}
+.plate-head .k { color: var(--plate-accent); }
+.copy {
+  min-width: 5.4rem; padding: 0.4rem 0.7rem; font: inherit; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  line-height: 1.2; color: var(--plate-accent); background: transparent; border: 1px solid var(--plate-accent); border-radius: 2px; cursor: pointer;
+}
+.copy:hover, .copy.is-copied { color: var(--plate-on-accent); background: var(--plate-accent); }
+.copy:focus-visible { outline-color: var(--plate-accent); }
+.plate pre {
+  margin: 0; padding: 0.95rem 0.95rem 1.05rem; font-family: var(--mono); font-size: 0.8rem; line-height: 1.62;
+  white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
+}
+.plate pre code { font: inherit; }
+.plate pre.cmd::before { content: "$ "; color: var(--plate-accent); }
+.plate-note { margin: -0.3rem 0 0.2rem; font-size: 0.82rem; color: var(--ink-2); }
+
+/* Verification taxonomy */
+.tiers { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid var(--hairline); border-left: 1px solid var(--hairline); }
+.tiers li { padding: 1.5rem 1.45rem 1.6rem; background: var(--surface); border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.tier-no { margin: 0 0 0.55rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-2); }
+.tiers h3 { margin: 0 0 0.8rem; font-family: var(--serif); font-size: 1.28rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.008em; }
+.tier-badge { margin: 0 0 0.95rem; }
+.tiers .tier { font-size: 0.68rem; }
+.tier-body { margin: 0 0 0.85rem; font-size: 0.94rem; line-height: 1.58; }
+.tier-scope { margin: 0; padding-top: 0.75rem; border-top: 1px solid var(--hairline); font-size: 0.88rem; line-height: 1.5; color: var(--ink-2); }
+.tier-scope .k { margin-right: 0.5rem; color: var(--accent-ink); }
+.sec-foot { margin: 1.5rem 0 0; max-width: 44rem; font-family: var(--serif); font-size: 1.06rem; line-height: 1.6; text-wrap: pretty; }
+
+/* Attribution */
+.ledger { margin: 0; border-top: 1px solid var(--hairline); }
+.ledger > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.3rem 1.5rem; padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); }
+.ledger dt { padding-top: 0.3rem; }
+.ledger dd { margin: 0; max-width: 40rem; font-family: var(--serif); font-size: 1.06rem; line-height: 1.58; }
+
+/* Error reports and independent reproduction */
+.band { color: var(--plate-ink); background: var(--plate); }
+.band .sec-grid { border-top: 0; padding-top: clamp(3rem, 7vw, 5rem); }
+.band .sec-no, .band a { color: var(--plate-accent); }
+.band .sec-note { color: var(--plate-2); }
+.band :focus-visible { outline-color: var(--plate-accent); }
+.band-lead { margin: 0 0 2.25rem; max-width: 44rem; font-family: var(--serif); font-size: clamp(1.15rem, 1.7vw, 1.32rem); line-height: 1.5; text-wrap: pretty; }
+.band-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(1.75rem, 4vw, 3rem); }
+.band-cols h3 {
+  margin: 0 0 0.35rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--plate-line);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--plate-accent);
+}
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); align-items: baseline; padding: 0.62rem 0; border-bottom: 1px solid var(--plate-line); counter-increment: step; font-size: 0.95rem; }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); font-size: 0.74rem; color: var(--plate-accent); }
+.band-links { list-style: none; margin: 1.15rem 0 0; padding: 0; font-size: 0.92rem; }
+.band-links li { margin: 0 0 0.45rem; }
+.band-mail { margin: 2.25rem 0 0; font-size: 0.92rem; color: var(--plate-2); }
+.band-mail a { font-family: var(--mono); font-size: 0.86rem; }
+
+/* Footer */
+.foot { padding: 2.75rem 0 3.25rem; font-size: 0.86rem; color: var(--ink-2); }
+.foot-in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 1.75rem; }
+.foot-brand { display: flex; align-items: flex-start; gap: 0.8rem; }
+.foot-brand svg { flex: none; width: 2rem; height: 2rem; border-radius: 3px; }
+.foot-brand p { margin: 0; line-height: 1.45; }
+.foot-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+.foot-main { display: grid; gap: 1.1rem; }
+.foot-main p { margin: 0; }
+.foot-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; }
+.colophon summary { cursor: pointer; width: fit-content; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-2); }
+.colophon summary:hover { color: var(--ink); }
+.colophon-body { max-width: 44rem; padding-top: 0.9rem; }
+.colophon-body p { margin: 0 0 0.8rem; }
+.colophon-body pre {
+  margin: 0 0 0.9rem; padding: 0.9rem 1rem; font-family: var(--mono); font-size: 0.78rem; line-height: 1.7; color: var(--ink);
+  background: var(--surface-2); border-left: 3px solid var(--accent); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+@media (max-width: 56rem) {
+  .bar-nav { display: none; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mark" "art" "text"; }
+  .hero-art { margin-top: 1.75rem; }
+  .hero-art figcaption { justify-content: flex-start; }
+  .sec-grid, .foot-in { grid-template-columns: minmax(0, 1fr); }
+  .sec-head { position: static; margin-bottom: 2rem; }
+  .sec-note { max-width: 34rem; }
+}
+@media (max-width: 40rem) {
+  .tiers, .band-cols { grid-template-columns: minmax(0, 1fr); }
+  .ledger > div { grid-template-columns: minmax(0, 1fr); }
+  .ledger dt { padding-top: 0; }
+  .actions .btn { flex: 1 1 8.5rem; }
+  .actions .btn-report { flex-basis: 100%; }
+  .brand-name { font-size: 1.15rem; }
+  .theme button { padding: 0.36rem 0.56rem; font-size: 0.64rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+@media print {
+  :root, :root[data-theme="night"] {
+    color-scheme: light;
+    --field: #FFFFFF; --surface: #FFFFFF; --surface-2: #FFFFFF; --hairline: #B4BFD3;
+    --ink: #1B335A; --ink-2: #3D4E6A; --on-ink: #FFFFFF; --accent: #008F84; --accent-ink: #006B63;
+    --seal: #FFFFFF; --seal-ink: #1B335A;
+    --plate: #FFFFFF; --plate-ink: #1B335A; --plate-2: #3D4E6A; --plate-accent: #006B63; --plate-line: #B4BFD3;
+    --rule: #1B335A; --trace: #008F84; --bar: #FFFFFF;
+  }
+  @page { margin: 16mm 15mm 18mm; }
+  html { font-size: 10.5pt; }
+  .skip, .bar-nav, .theme, .copy, .toc { display: none !important; }
+  .bar { position: static; border-bottom: 1px solid var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .wrap { max-width: none; padding: 0; }
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "mark art" "text art"; padding: 9mm 0 10mm; }
+  .hero-art { margin-top: 0; }
+  .wordmark { font-size: 40pt; }
+  .sec-grid, .foot-in { display: block; padding: 6mm 0 8mm; }
+  .sec-head { position: static; margin-bottom: 5mm; }
+  .sec-note { max-width: none; }
+  a { color: var(--ink); text-decoration: none; }
+  h2, h3, .sec-no, .release-meta, .drawer summary, .plate-head { break-after: avoid; }
+  .sec-head { break-inside: avoid; break-after: avoid; }
+  .tiers li, .boundary, .plate, .ledger > div, .steps li, .metrics { break-inside: avoid; }
+  .tier.badge-lean { border-color: var(--ink); }
+  .actions { display: block; }
+  .btn, .btn-primary { display: block; min-height: 0; padding: 0.12rem 0; color: var(--ink); background: none; border: 0; text-align: left; }
+  .btn::after, .band-links a::after {
+    content: "  <" attr(href) ">"; font-family: var(--mono); font-size: 0.82em; font-weight: 400; letter-spacing: 0;
+  }
+  .drawer summary::after, .drawer[open] summary::after { content: none; }
+  .drawer::details-content { content-visibility: visible; height: auto; }
+  .colophon { display: none; }
+  .foot-brand { margin-bottom: 4mm; }
+  .plate { border: 1px solid var(--hairline); }
+  .band { border-top: 1px solid var(--ink); }
+  .foot { padding: 6mm 0 0; border-top: 1px solid var(--ink); }
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="eyebrow">ZEROSORRY.ORG</div>
-      <h1>zero-sorry</h1>
-      <p class="lead">
-        Independent mathematical research by <strong>David Robinson</strong>. Each paper identifies which results have written proofs, which rely on computation, and which have been checked in Lean&nbsp;4.
-      </p>
-      <div class="nav-links">
-        <a href="https://github.com/zero-sorry">GitHub (@zero-sorry)</a>
-        <a href="https://x.com/zerosorryorg">X (@zerosorryorg)</a>
-        <a href="https://orcid.org/0009-0007-5405-8960">ORCID (0009-0007-5405-8960)</a>
-        <a href="mailto:zerosorry@proton.me">zerosorry@proton.me</a>
+  <a class="skip" href="#releases">Skip to research releases</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="#top" aria-label="zero-sorry, top of page"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><defs><clipPath id="zs-mark-bar"><path d="M-25 -25H25V25H-25V5H0V-5H-25Z"/></clipPath></defs><rect width="100" height="100" fill="#1B335A"/><path fill="#FAFBFF" d="M20 32V20H80V24.242640687L30.242640687 74H74V68H80V80H20V75.757359313L69.757359313 26H26V32Z"/><g transform="translate(50 50) rotate(-45)" fill="none"><path stroke="#1B335A" stroke-width="9" d="M10.5 -14A17.5 17.5 0 0 1 10.5 14"/><circle r="17.5" stroke="#40F2D2" stroke-width="5" clip-path="url(#zs-mark-bar)"/></g></svg><span class="brand-name">zero-sorry</span></a>
+      <nav class="bar-nav" aria-label="Sections">
+        <a href="#releases">Releases</a>
+        <a href="#verification">Verification</a>
+        <a href="#attribution">Attribution</a>
+        <a href="#reports">Error Reports</a>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme" hidden>
+        <button type="button" data-theme-set="porcelain" aria-pressed="true">Porcelain</button>
+        <button type="button" data-theme-set="night" aria-pressed="false">Night</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="pillars" aria-label="Standards">
-      <div class="pillar">
-        <h3>01 / PROOF SCOPE</h3>
-        <p>Each paper lists its assumptions, dependencies and open questions alongside the results.</p>
-      </div>
-      <div class="pillar">
-        <h3>02 / REPRODUCTION</h3>
-        <p>Use the command below each paper to run its checks. Compare the files against <code>SHA256SUMS</code> to confirm the version.</p>
-      </div>
-      <div class="pillar">
-        <h3>03 / ATTRIBUTION</h3>
-        <p>Each manuscript credits prior work, identifies unrefereed sources and describes how AI was used.</p>
-      </div>
-    </section>
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="wordmark">
+        <h1 class="wordmark" id="wordmark">zero-sorry</h1>
+        <figure class="hero-art">
+          <svg class="engraving" viewBox="679 44 781 408" role="img" aria-labelledby="engraving-title engraving-desc"><title id="engraving-title">A closed curve on a M&#246;bius strip: P(t + 2&#960;, u) = P(t, &#8722;u)</title><desc id="engraving-desc">Fine navy rulings trace a projected M&#246;bius strip. One teal curve, at offset u = 1/4, winds around the strip twice before it closes.</desc><g class="rulings" fill="none" stroke="#1B335A" stroke-width="1.42"><path d="M1412.676 245.243C1410.118 249.81 1407.205 254.324 1403.954 258.757C1400.703 263.189 1397.113 267.541 1393.204 271.786C1389.295 276.031 1385.066 280.171 1380.536 284.181C1376.007 288.191 1371.178 292.072 1366.07 295.806C1360.962 299.539 1355.575 303.124 1349.931 306.544C1344.287 309.965 1338.386 313.221 1332.25 316.3C1326.115 319.38 1319.745 322.282 1313.163 324.999C1306.581 327.715 1299.788 330.246 1292.807 332.586C1285.826 334.926 1278.656 337.075 1271.322 339.031C1263.988 340.988 1256.49 342.751 1248.851 344.324C1241.212 345.897 1233.432 347.279 1225.536 348.474C1217.639 349.67 1209.626 350.68 1201.52 351.511C1193.414 352.342 1185.215 352.995 1176.948 353.479C1168.681 353.963 1160.346 354.279 1151.967 354.438C1143.587 354.597 1135.164 354.6 1126.721 354.459C1118.278 354.318 1109.816 354.034 1101.359 353.62C1092.902 353.207 1084.45 352.664 1076.029 352.007C1067.609 351.35 1059.218 350.579 1050.884 349.707C1042.55 348.836 1034.271 347.864 1026.075 346.806C1017.878 345.749 1009.763 344.605 1001.756 343.388C993.749 342.172 985.85 340.882 978.085 339.531C970.32 338.18 962.689 336.768 955.218 335.304C947.747 333.84 940.437 332.325 933.314 330.767C926.19 329.209 919.254 327.608 912.531 325.97C905.807 324.333 899.297 322.658 893.026 320.951C886.756 319.243 880.724 317.503 874.957 315.733C869.19 313.963 863.688 312.162 858.475 310.331C853.262 308.5 848.338 306.639 843.726 304.747C839.115 302.855 834.817 300.931 830.853 298.973C826.889 297.015 823.26 295.023 819.986 292.993C816.711 290.962 813.792 288.894 811.246 286.783C808.699 284.672 806.526 282.518 804.741 280.317C802.956 278.116 801.56 275.867 800.565 273.566C799.571 271.265 798.977 268.912 798.794 266.502C798.612 264.093 798.84 261.626 799.486 259.101C800.131 256.575 801.194 253.99 802.676 251.343C804.158 248.696 806.06 245.988 808.38 243.219C810.699 240.449 813.437 237.619 816.588 234.729C819.738 231.839 823.301 228.89 827.266 225.886C831.232 222.882 835.6 219.823 840.357 216.717C845.114 213.61 850.26 210.456 855.777 207.263C861.293 204.071 867.18 200.84 873.415 197.583C879.65 194.326 886.233 191.043 893.139 187.749C900.044 184.454 907.271 181.148 914.79 177.848C922.309 174.547 930.12 171.252 938.19 167.982C946.26 164.712 954.588 161.466 963.139 158.266C971.689 155.066 980.462 151.911 989.418 148.823C998.374 145.736 1007.513 142.716 1016.793 139.787C1026.074 136.857 1035.497 134.018 1045.019 131.293C1054.541 128.567 1064.162 125.956 1073.839 123.481C1083.515 121.006 1093.247 118.667 1102.989 116.488C1112.731 114.309 1122.484 112.288 1132.203 110.447C1141.923 108.606 1151.608 106.945 1161.216 105.483C1170.824 104.02 1180.354 102.756 1189.764 101.707C1199.174 100.658 1208.463 99.824 1217.591 99.218C1226.719 98.613 1235.686 98.236 1244.452 98.097C1253.218 97.958 1261.784 98.058 1270.112 98.403C1278.441 98.747 1286.533 99.337 1294.355 100.174C1302.176 101.011 1309.728 102.095 1316.979 103.425C1324.23 104.755 1331.18 106.331 1337.804 108.146C1344.428 109.962 1350.725 112.017 1356.672 114.302C1362.619 116.587 1368.217 119.102 1373.446 121.833C1378.675 124.564 1383.536 127.511 1388.013 130.655C1392.49 133.8 1396.584 137.143 1400.284 140.663C1403.984 144.183 1407.289 147.88 1410.194 151.729C1413.098 155.579 1415.602 159.581 1417.701 163.71C1419.8 167.838 1421.495 172.093 1422.787 176.445C1424.078 180.797 1424.966 185.247 1425.453 189.764C1425.941 194.281 1426.029 198.866 1425.725 203.487C1425.42 208.108 1424.723 212.766 1423.643 217.43C1422.564 222.094 1421.101 226.764 1419.269 231.409C1417.436 236.055 1415.234 240.676 1412.676 245.243Z"/><path d="M1410.515 251.787C1407.826 256.392 1404.783 260.938 1401.404 265.396C1398.025 269.855 1394.31 274.226 1390.279 278.485C1386.248 282.744 1381.901 286.891 1377.259 290.902C1372.617 294.914 1367.681 298.791 1362.472 302.513C1357.263 306.236 1351.781 309.804 1346.05 313.203C1340.319 316.601 1334.339 319.829 1328.132 322.875C1321.926 325.921 1315.494 328.784 1308.859 331.457C1302.225 334.129 1295.389 336.611 1288.375 338.897C1281.361 341.183 1274.169 343.273 1266.824 345.166C1259.478 347.06 1251.979 348.756 1244.35 350.258C1236.722 351.76 1228.964 353.067 1221.101 354.185C1213.237 355.303 1205.269 356.231 1197.219 356.979C1189.169 357.726 1181.039 358.293 1172.851 358.689C1164.662 359.085 1156.417 359.31 1148.139 359.378C1139.861 359.445 1131.549 359.354 1123.229 359.119C1114.908 358.885 1106.578 358.506 1098.264 357.997C1089.949 357.489 1081.65 356.852 1073.389 356.1C1065.129 355.348 1056.908 354.482 1048.75 353.517C1040.593 352.552 1032.499 351.488 1024.493 350.339C1016.488 349.191 1008.57 347.958 1000.766 346.653C992.961 345.349 985.269 343.973 977.716 342.539C970.162 341.105 962.746 339.611 955.492 338.069C948.239 336.527 941.148 334.936 934.245 333.305C927.342 331.675 920.626 330.004 914.124 328.299C907.621 326.595 901.33 324.856 895.276 323.089C889.223 321.321 883.406 319.525 877.85 317.701C872.294 315.877 866.999 314.026 861.988 312.149C856.977 310.271 852.25 308.367 847.829 306.434C843.408 304.502 839.293 302.541 835.505 300.55C831.717 298.558 828.255 296.535 825.14 294.477C822.025 292.419 819.255 290.326 816.849 288.193C814.443 286.06 812.399 283.887 810.734 281.669C809.068 279.45 807.781 277.187 806.883 274.873C805.985 272.559 805.477 270.194 805.368 267.775C805.259 265.356 805.549 262.881 806.244 260.348C806.939 257.815 808.039 255.224 809.546 252.572C811.054 249.919 812.968 247.206 815.289 244.431C817.609 241.657 820.335 238.821 823.462 235.925C826.589 233.029 830.117 230.074 834.036 227.062C837.955 224.051 842.265 220.984 846.953 217.867C851.642 214.751 856.708 211.585 862.135 208.379C867.562 205.172 873.35 201.926 879.477 198.651C885.604 195.376 892.07 192.072 898.851 188.754C905.632 185.436 912.726 182.103 920.107 178.773C927.487 175.443 935.153 172.116 943.072 168.809C950.991 165.502 959.164 162.217 967.555 158.973C975.946 155.729 984.555 152.526 993.346 149.387C1002.136 146.248 1011.107 143.173 1020.22 140.184C1029.332 137.195 1038.586 134.293 1047.939 131.5C1057.292 128.707 1066.745 126.024 1076.256 123.473C1085.766 120.923 1095.334 118.505 1104.916 116.242C1114.498 113.979 1124.094 111.871 1133.661 109.939C1143.228 108.007 1152.767 106.252 1162.234 104.691C1171.7 103.13 1181.096 101.765 1190.378 100.612C1199.659 99.458 1208.828 98.517 1217.844 97.801C1226.859 97.085 1235.721 96.595 1244.391 96.341C1253.062 96.088 1261.541 96.07 1269.792 96.296C1278.044 96.522 1286.068 96.992 1293.832 97.707C1301.596 98.423 1309.1 99.385 1316.313 100.592C1323.527 101.799 1330.45 103.251 1337.057 104.943C1343.664 106.635 1349.955 108.567 1355.906 110.73C1361.857 112.893 1367.468 115.286 1372.721 117.897C1377.974 120.507 1382.868 123.335 1387.389 126.363C1391.909 129.391 1396.056 132.619 1399.817 136.027C1403.578 139.435 1406.954 143.022 1409.937 146.766C1412.92 150.509 1415.509 154.409 1417.701 158.438C1419.893 162.468 1421.688 166.627 1423.085 170.889C1424.482 175.15 1425.482 179.513 1426.086 183.948C1426.69 188.383 1426.899 192.891 1426.718 197.441C1426.538 201.99 1425.968 206.581 1425.017 211.184C1424.067 215.787 1422.736 220.401 1421.035 224.997C1419.334 229.593 1417.264 234.17 1414.837 238.699C1412.411 243.228 1409.628 247.71 1406.505 252.117C1403.381 256.524 1399.917 260.855 1396.129 265.087C1392.342 269.319 1388.23 273.45 1383.814 277.459C1379.397 281.468 1374.676 285.354 1369.669 289.098C1364.662 292.842 1359.369 296.443 1353.812 299.886C1348.255 303.329 1342.434 306.613 1336.369 309.726C1330.304 312.839 1323.996 315.78 1317.467 318.541C1310.938 321.302 1304.187 323.882 1297.239 326.276C1290.29 328.669 1283.143 330.877 1275.821 332.896C1268.499 334.915 1261.001 336.746 1253.351 338.39C1245.702 340.034 1237.9 341.49 1229.97 342.764C1222.041 344.037 1213.983 345.128 1205.821 346.043C1197.658 346.958 1189.392 347.697 1181.046 348.269C1172.7 348.842 1164.275 349.248 1155.794 349.499C1147.314 349.75 1138.778 349.845 1130.213 349.798C1121.648 349.751 1113.053 349.562 1104.454 349.243C1095.854 348.925 1087.251 348.477 1078.67 347.915C1070.088 347.353 1061.529 346.675 1053.018 345.897C1044.506 345.119 1036.044 344.24 1027.656 343.273C1019.269 342.307 1010.957 341.253 1002.747 340.124C994.538 338.994 986.431 337.791 978.454 336.523C970.478 335.255 962.632 333.924 954.944 332.539C947.256 331.154 939.726 329.715 932.382 328.229C925.038 326.744 917.881 325.213 910.938 323.642C903.994 322.071 897.265 320.459 890.777 318.812C884.289 317.165 878.042 315.482 872.064 313.765C866.086 312.049 860.377 310.298 854.961 308.514C849.546 306.73 844.426 304.912 839.624 303.06C834.823 301.208 830.341 299.321 826.201 297.397C822.061 295.472 818.264 293.511 814.831 291.508C811.398 289.505 808.329 287.462 805.642 285.373C802.956 283.284 800.653 281.15 798.749 278.966C796.845 276.781 795.34 274.548 794.248 272.26C793.156 269.972 792.477 267.629 792.221 265.229C791.965 262.829 792.131 260.371 792.727 257.853C793.323 255.334 794.348 252.755 795.806 250.114C797.263 247.473 799.152 244.77 801.471 242.006C803.79 239.242 806.539 236.417 809.713 233.533C812.887 230.649 816.485 227.706 820.497 224.709C824.509 221.713 828.936 218.663 833.762 215.566C838.587 212.47 843.813 209.327 849.418 206.148C855.024 202.969 861.01 199.754 867.353 196.515C873.696 193.277 880.396 190.014 887.426 186.743C894.456 183.472 901.816 180.193 909.474 176.922C917.132 173.651 925.088 170.389 933.308 167.155C941.529 163.922 950.013 160.716 958.723 157.559C967.433 154.403 976.368 151.295 985.49 148.26C994.611 145.224 1003.918 142.259 1013.367 139.389C1022.817 136.519 1032.409 133.744 1042.1 131.086C1051.791 128.428 1061.58 125.888 1071.422 123.488C1081.264 121.089 1091.16 118.83 1101.062 116.734C1110.965 114.638 1120.874 112.705 1130.746 110.955C1140.617 109.205 1150.45 107.639 1160.198 106.274C1169.947 104.91 1179.613 103.747 1189.15 102.803C1198.688 101.858 1208.098 101.132 1217.339 100.636C1226.58 100.14 1235.651 99.876 1244.513 99.852C1253.374 99.828 1262.027 100.045 1270.433 100.509C1278.838 100.972 1286.998 101.682 1294.877 102.64C1302.757 103.599 1310.356 104.806 1317.644 106.259C1324.933 107.711 1331.91 109.411 1338.551 111.349C1345.192 113.288 1351.495 115.467 1357.438 117.874C1363.382 120.282 1368.965 122.918 1374.171 125.769C1379.376 128.621 1384.203 131.686 1388.637 134.948C1393.071 138.209 1397.112 141.667 1400.751 145.299C1404.389 148.931 1407.624 152.737 1410.451 156.693C1413.277 160.648 1415.695 164.754 1417.701 168.981C1419.707 173.209 1421.302 177.559 1422.488 182.002C1423.674 186.445 1424.45 190.981 1424.821 195.58C1425.193 200.179 1425.16 204.84 1424.732 209.533C1424.303 214.226 1423.479 218.951 1422.27 223.676C1421.06 228.401 1419.467 233.126 1417.503 237.821C1415.538 242.517 1413.204 247.181 1410.515 251.787Z"/><path d="M1408.354 258.331C1405.534 262.974 1402.36 267.552 1398.854 272.036C1395.347 276.52 1391.506 280.912 1387.354 285.184C1383.201 289.457 1378.736 293.611 1373.982 297.624C1369.227 301.637 1364.183 305.509 1358.873 309.221C1353.563 312.933 1347.987 316.485 1342.169 319.861C1336.351 323.237 1330.291 326.437 1324.014 329.449C1317.737 332.462 1311.242 335.286 1304.556 337.915C1297.869 340.543 1290.99 342.975 1283.943 345.207C1276.896 347.439 1269.682 349.471 1262.325 351.301C1254.968 353.132 1247.468 354.761 1239.85 356.192C1232.232 357.623 1224.496 358.855 1216.666 359.895C1208.836 360.935 1200.912 361.783 1192.919 362.447C1184.925 363.111 1176.862 363.591 1168.753 363.899C1160.644 364.206 1152.489 364.341 1144.311 364.317C1136.134 364.293 1127.935 364.109 1119.736 363.78C1111.538 363.451 1103.341 362.978 1095.169 362.375C1086.997 361.771 1078.849 361.039 1070.749 360.192C1062.649 359.346 1054.597 358.385 1046.617 357.327C1038.636 356.269 1030.727 355.112 1022.912 353.872C1015.097 352.633 1007.377 351.31 999.775 349.918C992.173 348.526 984.689 347.065 977.346 345.547C970.004 344.029 962.803 342.455 955.766 340.834C948.73 339.213 941.859 337.547 935.176 335.843C928.494 334.14 921.999 332.399 915.717 330.628C909.434 328.857 903.363 327.055 897.526 325.227C891.69 323.4 886.088 321.546 880.743 319.669C875.398 317.791 870.31 315.89 865.501 313.966C860.692 312.042 856.162 310.094 851.931 308.121C847.7 306.149 843.769 304.151 840.156 302.126C836.544 300.101 833.251 298.047 830.294 295.962C827.338 293.876 824.719 291.759 822.452 289.603C820.186 287.448 818.273 285.256 816.726 283.02C815.18 280.785 814.001 278.506 813.2 276.179C812.399 273.852 811.977 271.477 811.942 269.048C811.906 266.619 812.258 264.136 813.003 261.596C813.747 259.056 814.885 256.458 816.417 253.8C817.949 251.142 819.877 248.423 822.198 245.644C824.519 242.864 827.233 240.022 830.337 237.121C833.44 234.219 836.933 231.257 840.805 228.239C844.677 225.22 848.929 222.144 853.549 219.018C858.169 215.891 863.156 212.714 868.493 209.494C873.831 206.274 879.52 203.012 885.539 199.718C891.558 196.425 897.907 193.101 904.563 189.759C911.219 186.418 918.182 183.059 925.423 179.699C932.665 176.339 940.185 172.979 947.954 169.636C955.722 166.292 963.739 162.967 971.971 159.679C980.202 156.391 988.649 153.141 997.274 149.951C1005.899 146.761 1014.702 143.63 1023.646 140.582C1032.59 137.533 1041.674 134.567 1050.858 131.707C1060.043 128.847 1069.328 126.092 1078.672 123.466C1088.017 120.839 1097.421 118.342 1106.843 115.996C1116.264 113.649 1125.704 111.454 1135.119 109.431C1144.534 107.409 1153.925 105.558 1163.251 103.899C1172.577 102.241 1181.837 100.774 1190.991 99.516C1200.145 98.258 1209.193 97.209 1218.096 96.383C1226.998 95.557 1235.756 94.954 1244.331 94.586C1252.905 94.217 1261.298 94.083 1269.472 94.19C1277.646 94.298 1285.603 94.647 1293.309 95.241C1301.015 95.835 1308.472 96.674 1315.648 97.758C1322.824 98.842 1329.72 100.171 1336.31 101.74C1342.901 103.309 1349.184 105.118 1355.139 107.158C1361.094 109.198 1366.719 111.47 1371.996 113.96C1377.273 116.451 1382.201 119.16 1386.765 122.071C1391.329 124.982 1395.528 128.096 1399.351 131.391C1403.173 134.687 1406.619 138.165 1409.68 141.803C1412.741 145.44 1415.416 149.237 1417.701 153.167C1419.986 157.098 1421.881 161.162 1423.384 165.332C1424.887 169.502 1425.998 173.779 1426.718 178.132C1427.438 182.486 1427.768 186.916 1427.711 191.394C1427.655 195.872 1427.213 200.397 1426.391 204.938C1425.57 209.48 1424.37 214.039 1422.801 218.585C1421.232 223.131 1419.294 227.664 1416.998 232.155C1414.703 236.646 1412.05 241.096 1409.055 245.477C1406.059 249.858 1402.721 254.17 1399.054 258.388C1395.388 262.606 1391.395 266.73 1387.091 270.737C1382.787 274.745 1378.173 278.636 1373.267 282.39C1368.361 286.144 1363.163 289.762 1357.693 293.227C1352.223 296.693 1346.481 300.005 1340.487 303.151C1334.493 306.298 1328.247 309.278 1321.77 312.083C1315.294 314.888 1308.587 317.517 1301.671 319.965C1294.755 322.413 1287.631 324.679 1280.32 326.761C1273.009 328.843 1265.512 330.741 1257.852 332.456C1250.192 334.171 1242.368 335.702 1234.405 337.053C1226.442 338.405 1218.339 339.577 1210.121 340.575C1201.903 341.574 1193.569 342.399 1185.144 343.06C1176.719 343.721 1168.203 344.217 1159.622 344.559C1151.04 344.902 1142.393 345.091 1133.705 345.138C1125.017 345.185 1116.29 345.09 1107.548 344.866C1098.807 344.643 1090.052 344.29 1081.31 343.823C1072.568 343.355 1063.839 342.772 1055.151 342.087C1046.463 341.402 1037.816 340.616 1029.238 339.74C1020.659 338.865 1012.15 337.9 1003.738 336.859C995.326 335.817 987.011 334.699 978.824 333.515C970.636 332.331 962.575 331.081 954.669 329.774C946.764 328.467 939.015 327.104 931.451 325.691C923.887 324.279 916.508 322.818 909.345 321.313C902.181 319.809 895.232 318.261 888.527 316.674C881.822 315.087 875.36 313.461 869.171 311.798C862.982 310.134 857.065 308.434 851.448 306.697C845.831 304.959 840.513 303.185 835.522 301.373C830.53 299.561 825.865 297.711 821.549 295.82C817.234 293.929 813.269 291.998 809.677 290.023C806.085 288.048 802.865 286.029 800.039 283.962C797.213 281.896 794.779 279.781 792.756 277.614C790.733 275.447 789.12 273.228 787.931 270.953C786.742 268.678 785.977 266.347 785.647 263.957C785.317 261.566 785.422 259.116 785.969 256.605C786.515 254.094 787.503 251.521 788.935 248.886C790.367 246.25 792.243 243.553 794.562 240.794C796.88 238.035 799.641 235.215 802.838 232.337C806.036 229.458 809.669 226.522 813.728 223.533C817.787 220.544 822.271 217.502 827.166 214.416C832.06 211.329 837.365 208.198 843.06 205.033C848.755 201.868 854.84 198.668 861.291 195.448C867.742 192.227 874.559 188.985 881.714 185.738C888.868 182.49 896.36 179.237 904.157 175.996C911.954 172.755 920.056 169.526 928.427 166.329C936.798 163.131 945.437 159.966 954.307 156.853C963.176 153.74 972.275 150.68 981.562 147.696C990.849 144.711 1000.323 141.802 1009.941 138.992C1019.559 136.181 1029.321 133.469 1039.18 130.879C1049.04 128.288 1058.997 125.82 1069.005 123.496C1079.013 121.172 1089.072 118.993 1099.135 116.98C1109.198 114.968 1119.265 113.122 1129.288 111.463C1139.311 109.804 1149.291 108.333 1159.181 107.066C1169.071 105.8 1178.871 104.738 1188.537 103.898C1198.203 103.058 1207.734 102.439 1217.087 102.054C1226.44 101.668 1235.616 101.517 1244.573 101.608C1253.531 101.699 1262.27 102.033 1270.753 102.615C1279.236 103.197 1287.463 104.027 1295.4 105.107C1303.337 106.187 1310.984 107.516 1318.31 109.092C1325.636 110.668 1332.64 112.491 1339.298 114.553C1345.955 116.615 1352.265 118.916 1358.205 121.446C1364.144 123.976 1369.714 126.735 1374.895 129.706C1380.077 132.677 1384.87 135.861 1389.261 139.24C1393.651 142.618 1397.64 146.19 1401.217 149.934C1404.794 153.678 1407.959 157.594 1410.708 161.656C1413.456 165.718 1415.788 169.926 1417.701 174.253C1419.614 178.579 1421.109 183.024 1422.189 187.558C1423.269 192.092 1423.934 196.715 1424.189 201.396C1424.445 206.076 1424.291 210.815 1423.739 215.58C1423.186 220.345 1422.234 225.136 1420.896 229.922C1419.557 234.708 1417.832 239.489 1415.737 244.234C1413.641 248.979 1411.174 253.687 1408.354 258.331Z"/><path d="M1406.193 264.874C1403.241 269.556 1399.938 274.165 1396.303 278.676C1392.668 283.186 1388.703 287.597 1384.428 291.883C1380.154 296.169 1375.572 300.331 1370.705 304.346C1365.838 308.36 1360.686 312.228 1355.275 315.929C1349.864 319.63 1344.193 323.166 1338.288 326.519C1332.383 329.873 1326.244 333.045 1319.896 336.024C1313.548 339.003 1306.991 341.788 1300.252 344.372C1293.513 346.957 1286.59 349.34 1279.511 351.518C1272.431 353.696 1265.195 355.669 1257.826 357.436C1250.457 359.204 1242.957 360.766 1235.35 362.126C1227.742 363.486 1220.028 364.644 1212.231 365.606C1204.434 366.568 1196.555 367.335 1188.618 367.915C1180.681 368.495 1172.685 368.889 1164.655 369.108C1156.625 369.328 1148.56 369.372 1140.484 369.256C1132.408 369.14 1124.32 368.863 1116.244 368.441C1108.168 368.018 1100.104 367.45 1092.074 366.752C1084.044 366.054 1076.048 365.226 1068.109 364.285C1060.17 363.343 1052.287 362.289 1044.483 361.137C1036.68 359.985 1028.955 358.736 1021.331 357.406C1013.707 356.075 1006.184 354.663 998.784 353.183C991.385 351.703 984.108 350.156 976.977 348.555C969.846 346.954 962.86 345.298 956.041 343.599C949.222 341.9 942.57 340.158 936.108 338.381C929.645 336.605 923.372 334.795 917.309 332.957C911.247 331.119 905.395 329.253 899.776 327.366C894.157 325.478 888.77 323.567 883.636 321.636C878.502 319.705 873.622 317.754 869.015 315.783C864.408 313.812 860.074 311.821 856.033 309.808C851.993 307.796 848.245 305.762 844.808 303.703C841.372 301.644 838.246 299.56 835.449 297.447C832.651 295.333 830.182 293.191 828.056 291.014C825.929 288.836 824.146 286.624 822.719 284.372C821.292 282.119 820.221 279.826 819.517 277.486C818.813 275.146 818.477 272.759 818.515 270.321C818.553 267.882 818.967 265.391 819.761 262.844C820.555 260.297 821.73 257.693 823.287 255.029C824.845 252.365 826.785 249.641 829.107 246.856C831.428 244.071 834.131 241.224 837.211 238.317C840.292 235.41 843.749 232.441 847.574 229.415C851.4 226.389 855.594 223.305 860.145 220.168C864.696 217.031 869.603 213.842 874.852 210.609C880.1 207.375 885.69 204.098 891.601 200.786C897.512 197.475 903.744 194.13 910.276 190.765C916.807 187.399 923.637 184.014 930.74 180.625C937.842 177.236 945.217 173.842 952.835 170.462C960.453 167.083 968.315 163.717 976.387 160.386C984.459 157.054 992.742 153.757 1001.202 150.515C1009.661 147.273 1018.297 144.087 1027.072 140.979C1035.847 137.872 1044.762 134.842 1053.778 131.914C1062.794 128.986 1071.911 126.16 1081.089 123.458C1090.268 120.756 1099.508 118.179 1108.769 115.749C1118.031 113.32 1127.313 111.037 1136.577 108.923C1145.84 106.81 1155.084 104.864 1164.269 103.108C1173.453 101.351 1182.578 99.783 1191.605 98.42C1200.631 97.058 1209.558 95.901 1218.348 94.965C1227.138 94.029 1235.791 93.314 1244.27 92.831C1252.749 92.347 1261.055 92.096 1269.152 92.084C1277.249 92.073 1285.138 92.301 1292.786 92.774C1300.435 93.247 1307.843 93.964 1314.982 94.925C1322.121 95.886 1328.99 97.091 1335.564 98.537C1342.137 99.982 1348.414 101.668 1354.373 103.586C1360.331 105.504 1365.971 107.654 1371.271 110.024C1376.572 112.394 1381.534 114.984 1386.141 117.779C1390.748 120.573 1395 123.572 1398.884 126.756C1402.768 129.939 1406.284 133.308 1409.423 136.839C1412.562 140.371 1415.323 144.064 1417.701 147.896C1420.079 151.727 1422.074 155.696 1423.683 159.775C1425.291 163.855 1426.513 168.045 1427.35 172.316C1428.186 176.588 1428.637 180.942 1428.704 185.348C1428.772 189.754 1428.457 194.212 1427.765 198.693C1427.073 203.173 1426.004 207.676 1424.567 212.173C1423.129 216.669 1421.323 221.158 1419.159 225.611C1416.995 230.065 1414.473 234.482 1411.605 238.837C1408.737 243.193 1405.524 247.485 1401.98 251.689C1398.435 255.893 1394.559 260.01 1390.368 264.016C1386.177 268.022 1381.67 271.917 1376.865 275.682C1372.06 279.447 1366.957 283.082 1361.574 286.569C1356.191 290.056 1350.528 293.397 1344.605 296.577C1338.682 299.757 1332.498 302.776 1326.074 305.625C1319.65 308.474 1312.986 311.153 1306.103 313.654C1299.22 316.156 1292.118 318.481 1284.819 320.626C1277.519 322.771 1270.023 324.736 1262.352 326.522C1254.682 328.307 1246.836 329.913 1238.84 331.343C1230.844 332.772 1222.696 334.025 1214.422 335.107C1206.147 336.189 1197.746 337.101 1189.242 337.85C1180.738 338.599 1172.132 339.186 1163.449 339.62C1154.767 340.054 1146.007 340.336 1137.197 340.477C1128.387 340.618 1119.527 340.618 1110.643 340.489C1101.76 340.36 1092.853 340.103 1083.95 339.73C1075.048 339.357 1066.15 338.869 1057.285 338.277C1048.42 337.686 1039.588 336.992 1030.819 336.207C1022.05 335.422 1013.343 334.548 1004.728 333.594C996.114 332.64 987.592 331.608 979.193 330.507C970.794 329.406 962.518 328.237 954.395 327.009C946.272 325.78 938.304 324.493 930.519 323.153C922.735 321.814 915.136 320.422 907.752 318.984C900.368 317.547 893.199 316.062 886.277 314.536C879.355 313.009 872.678 311.44 866.278 309.83C859.878 308.22 853.754 306.57 847.935 304.879C842.116 303.189 836.601 301.458 831.42 299.686C826.238 297.914 821.388 296.1 816.897 294.244C812.406 292.387 808.273 290.486 804.522 288.539C800.771 286.591 797.402 284.597 794.436 282.552C791.469 280.507 788.906 278.412 786.763 276.262C784.621 274.113 782.899 271.909 781.613 269.647C780.328 267.385 779.477 265.065 779.074 262.684C778.67 260.303 778.713 257.861 779.21 255.357C779.707 252.853 780.658 250.286 782.065 247.657C783.472 245.027 785.335 242.335 787.653 239.581C789.971 236.828 792.743 234.013 795.964 231.141C799.184 228.268 802.853 225.338 806.959 222.356C811.064 219.375 815.607 216.342 820.57 213.265C825.533 210.189 830.917 207.069 836.701 203.918C842.486 200.766 848.67 197.582 855.229 194.38C861.788 191.178 868.722 187.956 876.001 184.733C883.281 181.509 890.905 178.282 898.841 175.07C906.776 171.859 915.024 168.663 923.545 165.502C932.066 162.341 940.862 159.215 949.891 156.146C958.919 153.077 968.182 150.065 977.634 147.132C987.086 144.199 996.728 141.345 1006.515 138.594C1016.302 135.843 1026.233 133.194 1036.261 130.671C1046.289 128.149 1056.414 125.752 1066.588 123.503C1076.762 121.255 1086.985 119.156 1097.209 117.227C1107.432 115.298 1117.655 113.539 1127.83 111.971C1138.005 110.403 1148.132 109.026 1158.163 107.858C1168.195 106.689 1178.13 105.73 1187.923 104.994C1197.717 104.258 1207.369 103.747 1216.835 103.471C1226.301 103.196 1235.581 103.157 1244.634 103.363C1253.687 103.569 1262.513 104.02 1271.073 104.721C1279.633 105.422 1287.928 106.372 1295.923 107.574C1303.917 108.775 1311.612 110.227 1318.975 111.925C1326.338 113.624 1333.37 115.57 1340.045 117.756C1346.719 119.941 1353.035 122.366 1358.971 125.019C1364.907 127.671 1370.463 130.551 1375.62 133.642C1380.778 136.734 1385.537 140.037 1389.884 143.532C1394.232 147.027 1398.168 150.714 1401.684 154.57C1405.199 158.426 1408.294 162.451 1410.965 166.619C1413.635 170.787 1415.88 175.098 1417.701 179.524C1419.521 183.95 1420.917 188.49 1421.891 193.115C1422.865 197.74 1423.418 202.449 1423.557 207.211C1423.696 211.974 1423.422 216.789 1422.745 221.626C1422.069 226.463 1420.989 231.321 1419.522 236.168C1418.054 241.015 1416.198 245.851 1413.971 250.646C1411.743 255.441 1409.144 260.193 1406.193 264.874Z"/><path d="M1401.871 277.962C1398.657 282.719 1395.093 287.393 1391.203 291.955C1387.312 296.517 1383.096 300.968 1378.578 305.281C1374.061 309.595 1369.242 313.771 1364.15 317.789C1359.058 321.806 1353.691 325.665 1348.078 329.345C1342.465 333.025 1336.605 336.527 1330.526 339.836C1324.447 343.145 1318.149 346.261 1311.659 349.173C1305.17 352.085 1298.489 354.792 1291.645 357.288C1284.8 359.784 1277.792 362.069 1270.647 364.139C1263.502 366.209 1256.22 368.065 1248.829 369.706C1241.437 371.348 1233.935 372.776 1226.349 373.994C1218.762 375.212 1211.092 376.221 1203.361 377.027C1195.631 377.833 1187.842 378.438 1180.017 378.851C1172.192 379.264 1164.331 379.485 1156.459 379.528C1148.587 379.57 1140.702 379.435 1132.829 379.135C1124.955 378.836 1117.091 378.372 1109.26 377.762C1101.429 377.152 1093.63 376.394 1085.884 375.506C1078.139 374.618 1070.447 373.6 1062.829 372.469C1055.21 371.339 1047.666 370.095 1040.216 368.757C1032.766 367.418 1025.41 365.984 1018.168 364.472C1010.926 362.959 1003.798 361.368 996.803 359.713C989.808 358.058 982.947 356.339 976.238 354.571C969.529 352.803 962.973 350.985 956.589 349.129C950.205 347.273 943.992 345.38 937.971 343.458C931.949 341.536 926.117 339.585 920.495 337.614C914.874 335.643 909.461 333.651 904.276 331.642C899.091 329.634 894.134 327.61 889.422 325.572C884.71 323.534 880.244 321.482 876.041 319.418C871.838 317.353 867.898 315.275 864.238 313.183C860.578 311.09 857.197 308.982 854.112 306.856C851.027 304.729 848.237 302.584 845.758 300.416C843.278 298.248 841.109 296.056 839.262 293.834C837.416 291.613 835.893 289.362 834.704 287.075C833.516 284.788 832.662 282.465 832.152 280.099C831.642 277.733 831.476 275.324 831.662 272.866C831.848 270.408 832.385 267.901 833.278 265.34C834.171 262.778 835.421 260.161 837.028 257.486C838.636 254.811 840.602 252.077 842.924 249.281C845.247 246.485 847.927 243.628 850.961 240.709C853.994 237.79 857.38 234.809 861.113 231.768C864.845 228.727 868.923 225.626 873.337 222.469C877.75 219.312 882.499 216.1 887.569 212.839C892.638 209.578 898.03 206.269 903.725 202.921C909.419 199.574 915.418 196.187 921.7 192.775C927.982 189.363 934.548 185.925 941.373 182.476C948.197 179.028 955.282 175.568 962.599 172.116C969.916 168.663 977.466 165.218 985.219 161.799C992.972 158.38 1000.929 154.987 1009.058 151.643C1017.186 148.298 1025.486 145.001 1033.924 141.774C1042.362 138.548 1050.938 135.391 1059.617 132.328C1068.295 129.265 1077.076 126.296 1085.923 123.443C1094.77 120.59 1103.682 117.854 1112.623 115.257C1121.564 112.66 1130.533 110.203 1139.492 107.907C1148.452 105.612 1157.401 103.477 1166.304 101.525C1175.206 99.572 1184.061 97.801 1192.832 96.229C1201.602 94.658 1210.288 93.286 1218.852 92.13C1227.417 90.974 1235.861 90.033 1244.149 89.32C1252.437 88.606 1260.568 88.121 1268.511 87.872C1276.454 87.623 1284.208 87.611 1291.741 87.841C1299.274 88.071 1306.587 88.543 1313.651 89.258C1320.715 89.973 1327.53 90.931 1334.07 92.13C1340.61 93.329 1346.874 94.768 1352.84 96.441C1358.806 98.114 1364.473 100.021 1369.822 102.151C1375.17 104.281 1380.2 106.633 1384.893 109.194C1389.587 111.755 1393.944 114.525 1397.951 117.484C1401.958 120.444 1405.614 123.594 1408.909 126.913C1412.204 130.232 1415.137 133.72 1417.701 137.353C1420.265 140.986 1422.46 144.765 1424.28 148.662C1426.1 152.56 1427.545 156.577 1428.614 160.685C1429.683 164.793 1430.375 168.993 1430.691 173.255C1431.007 177.517 1430.946 181.842 1430.513 186.201C1430.08 190.559 1429.273 194.951 1428.099 199.348C1426.925 203.745 1425.383 208.146 1423.481 212.523C1421.58 216.901 1419.318 221.255 1416.706 225.558C1414.094 229.861 1411.131 234.114 1407.83 238.291C1404.529 242.468 1400.889 246.57 1396.923 250.573C1392.957 254.576 1388.665 258.48 1384.062 262.266C1379.459 266.053 1374.545 269.72 1369.336 273.252C1364.128 276.784 1358.623 280.181 1352.842 283.428C1347.06 286.675 1341 289.772 1334.681 292.709C1328.363 295.646 1321.785 298.423 1314.967 301.033C1308.149 303.643 1301.092 306.085 1293.816 308.356C1286.54 310.627 1279.045 312.727 1271.353 314.654C1263.661 316.581 1255.773 318.337 1247.71 319.922C1239.647 321.507 1231.41 322.922 1223.023 324.171C1214.636 325.421 1206.099 326.505 1197.438 327.431C1188.776 328.356 1179.99 329.124 1171.105 329.741C1162.22 330.359 1153.236 330.827 1144.181 331.156C1135.127 331.484 1126.001 331.674 1116.833 331.735C1107.665 331.796 1098.454 331.729 1089.23 331.545C1080.007 331.362 1070.77 331.062 1061.552 330.657C1052.333 330.253 1043.133 329.743 1033.982 329.141C1024.831 328.538 1015.729 327.843 1006.71 327.064C997.691 326.286 988.753 325.425 979.932 324.491C971.11 323.557 962.404 322.55 953.846 321.479C945.289 320.407 936.881 319.271 928.657 318.077C920.432 316.883 912.39 315.631 904.566 314.327C896.741 313.023 889.134 311.665 881.777 310.259C874.42 308.853 867.315 307.397 860.492 305.894C853.67 304.392 847.131 302.842 840.908 301.245C834.685 299.648 828.777 298.004 823.215 296.312C817.653 294.62 812.436 292.88 807.594 291.091C802.751 289.301 798.282 287.461 794.214 285.569C790.145 283.677 786.475 281.732 783.229 279.732C779.983 277.731 777.159 275.675 774.778 273.559C772.397 271.444 770.459 269.27 768.979 267.034C767.499 264.797 766.478 262.5 765.927 260.138C765.376 257.777 765.296 255.351 765.693 252.862C766.091 250.372 766.967 247.818 768.324 245.2C769.68 242.581 771.518 239.9 773.835 237.157C776.152 234.413 778.947 231.609 782.215 228.748C785.482 225.888 789.221 222.97 793.42 220.004C797.619 217.037 802.277 214.021 807.378 210.964C812.479 207.908 818.022 204.812 823.985 201.688C829.947 198.563 836.33 195.411 843.105 192.245C849.881 189.079 857.048 185.899 864.577 182.722C872.105 179.545 879.994 176.371 888.208 173.219C896.421 170.067 904.959 166.937 913.782 163.848C922.604 160.76 931.711 157.715 941.058 154.733C950.406 151.751 959.995 148.834 969.778 146.004C979.561 143.174 989.539 140.431 999.663 137.799C1009.786 135.167 1020.056 132.645 1030.422 130.257C1040.787 127.869 1051.249 125.616 1061.755 123.519C1072.261 121.422 1082.811 119.481 1093.355 117.719C1103.899 115.957 1114.436 114.373 1124.915 112.987C1135.394 111.601 1145.815 110.413 1156.128 109.441C1166.442 108.469 1176.647 107.712 1186.696 107.185C1196.746 106.658 1206.639 106.362 1216.33 106.307C1226.022 106.252 1235.511 106.438 1244.755 106.874C1253.999 107.31 1262.999 107.995 1271.713 108.933C1280.428 109.871 1288.858 111.063 1296.968 112.507C1305.078 113.951 1312.868 115.648 1320.306 117.592C1327.744 119.537 1334.831 121.73 1341.538 124.162C1348.246 126.594 1354.575 129.266 1360.504 132.163C1366.432 135.06 1371.96 138.183 1377.07 141.515C1382.179 144.847 1386.871 148.388 1391.132 152.116C1395.393 155.845 1399.224 159.762 1402.617 163.842C1406.01 167.922 1408.965 172.166 1411.479 176.546C1413.993 180.926 1416.066 185.443 1417.701 190.067C1419.335 194.69 1420.531 199.421 1421.293 204.228C1422.056 209.035 1422.386 213.917 1422.293 218.843C1422.2 223.769 1421.684 228.739 1420.759 233.719C1419.834 238.699 1418.5 243.69 1416.774 248.66C1415.048 253.629 1412.929 258.576 1410.438 263.47C1407.948 268.364 1405.084 273.205 1401.871 277.962Z"/><path d="M1399.709 284.506C1396.365 289.301 1392.67 294.007 1388.652 298.595C1384.634 303.183 1380.292 307.653 1375.653 311.98C1371.014 316.307 1366.078 320.492 1360.873 324.51C1355.668 328.529 1350.194 332.383 1344.48 336.053C1338.765 339.722 1332.811 343.208 1326.645 346.495C1320.479 349.781 1314.101 352.869 1307.541 355.747C1300.981 358.626 1294.238 361.294 1287.341 363.746C1280.444 366.198 1273.392 368.434 1266.215 370.45C1259.037 372.466 1251.733 374.263 1244.33 375.842C1236.927 377.42 1229.424 378.781 1221.848 379.928C1214.272 381.075 1206.623 382.009 1198.927 382.738C1191.23 383.466 1183.485 383.989 1175.716 384.319C1167.947 384.648 1160.155 384.783 1152.361 384.737C1144.568 384.692 1136.774 384.466 1129.001 384.074C1121.228 383.683 1113.477 383.127 1105.768 382.423C1098.059 381.718 1090.393 380.866 1082.79 379.883C1075.186 378.9 1067.646 377.787 1060.188 376.562C1052.731 375.336 1045.356 373.999 1038.083 372.567C1030.809 371.135 1023.638 369.609 1016.587 368.005C1009.535 366.401 1002.605 364.72 995.812 362.977C989.02 361.235 982.366 359.431 975.869 357.579C969.371 355.727 963.03 353.828 956.863 351.894C950.696 349.96 944.704 347.99 938.902 345.996C933.1 344.001 927.49 341.981 922.088 339.943C916.687 337.905 911.494 335.849 906.526 333.781C901.558 331.712 896.816 329.631 892.315 327.539C887.814 325.448 883.556 323.347 879.554 321.235C875.553 319.124 871.81 317.003 868.34 314.87C864.87 312.737 861.673 310.592 858.764 308.432C855.854 306.272 853.233 304.097 850.912 301.901C848.591 299.705 846.572 297.488 844.865 295.244C843.159 293.001 841.766 290.731 840.697 288.426C839.627 286.122 838.882 283.784 838.469 281.405C838.056 279.026 837.976 276.607 838.236 274.139C838.495 271.672 839.094 269.156 840.037 266.587C840.98 264.018 842.266 261.396 843.899 258.715C845.531 256.034 847.51 253.294 849.833 250.493C852.157 247.692 854.825 244.83 857.835 241.905C860.845 238.98 864.196 235.993 867.882 232.944C871.568 229.896 875.588 226.786 879.933 223.619C884.277 220.453 888.946 217.229 893.927 213.954C898.908 210.68 904.2 207.355 909.786 203.989C915.373 200.623 921.255 197.216 927.413 193.781C933.57 190.345 940.003 186.88 946.689 183.402C953.375 179.924 960.314 176.431 967.48 172.943C974.647 169.454 982.041 165.968 989.635 162.505C997.229 159.043 1005.023 155.603 1012.986 152.207C1020.949 148.81 1029.081 145.458 1037.351 142.172C1045.62 138.886 1054.027 135.666 1062.536 132.536C1071.046 129.405 1079.659 126.364 1088.34 123.435C1097.021 120.507 1105.769 117.691 1114.55 115.011C1123.33 112.331 1132.142 109.786 1140.95 107.399C1149.757 105.013 1158.56 102.784 1167.321 100.733C1176.083 98.682 1184.803 96.81 1193.445 95.134C1202.088 93.458 1210.653 91.979 1219.105 90.713C1227.557 89.446 1235.896 88.392 1244.088 87.564C1252.28 86.736 1260.325 86.133 1268.191 85.766C1276.057 85.398 1283.743 85.266 1291.218 85.374C1298.694 85.483 1305.959 85.832 1312.986 86.424C1320.012 87.016 1326.8 87.851 1333.323 88.927C1339.846 90.002 1346.104 91.319 1352.074 92.869C1358.043 94.42 1363.725 96.205 1369.097 98.215C1374.47 100.224 1379.533 102.458 1384.27 104.902C1389.006 107.346 1393.416 110.001 1397.484 112.848C1401.552 115.696 1405.279 118.737 1408.652 121.949C1412.025 125.162 1415.045 128.547 1417.702 132.082C1420.359 135.616 1422.653 139.299 1424.579 143.106C1426.504 146.912 1428.061 150.843 1429.246 154.869C1430.431 158.895 1431.244 163.018 1431.684 167.208C1432.124 171.399 1432.191 175.657 1431.887 179.955C1431.583 184.252 1430.908 188.589 1429.865 192.936C1428.823 197.283 1427.413 201.64 1425.643 205.98C1423.872 210.319 1421.74 214.641 1419.256 218.918C1416.772 223.196 1413.935 227.429 1410.755 231.592C1407.576 235.756 1404.053 239.849 1400.2 243.851C1396.347 247.853 1392.162 251.762 1387.661 255.559C1383.159 259.355 1378.34 263.04 1373.218 266.594C1368.096 270.148 1362.671 273.573 1356.96 276.853C1351.249 280.133 1345.251 283.27 1338.985 286.251C1332.719 289.233 1326.184 292.059 1319.399 294.723C1312.614 297.386 1305.579 299.887 1298.315 302.221C1291.05 304.555 1283.556 306.722 1275.854 308.72C1268.151 310.718 1260.241 312.548 1252.145 314.211C1244.048 315.874 1235.767 317.37 1227.324 318.703C1218.881 320.037 1210.276 321.207 1201.536 322.221C1192.795 323.235 1183.918 324.093 1174.932 324.802C1165.946 325.511 1156.851 326.073 1147.674 326.495C1138.497 326.918 1129.238 327.202 1119.928 327.358C1110.617 327.514 1101.255 327.542 1091.871 327.453C1082.486 327.364 1073.081 327.159 1063.685 326.847C1054.29 326.536 1044.905 326.119 1035.563 325.608C1026.221 325.096 1016.922 324.49 1007.7 323.799C998.479 323.109 989.334 322.333 980.301 321.483C971.268 320.632 962.347 319.707 953.572 318.714C944.798 317.721 936.17 316.66 927.725 315.539C919.28 314.418 911.017 313.236 902.973 311.998C894.928 310.76 887.101 309.467 879.527 308.121C871.953 306.775 864.633 305.376 857.599 303.927C850.566 302.477 843.82 300.978 837.395 299.427C830.97 297.877 824.865 296.276 819.113 294.625C813.36 292.973 807.96 291.27 802.942 289.514C797.924 287.758 793.287 285.949 789.059 284.085C784.831 282.22 781.012 280.3 777.626 278.321C774.24 276.343 771.286 274.306 768.786 272.208C766.285 270.11 764.239 267.95 762.662 265.727C761.085 263.504 759.978 261.217 759.353 258.865C758.729 256.514 758.587 254.096 758.935 251.614C759.283 249.131 760.121 246.583 761.453 243.971C762.785 241.359 764.61 238.682 766.926 235.944C769.242 233.206 772.049 230.407 775.34 227.552C778.631 224.697 782.405 221.787 786.651 218.827C790.896 215.868 795.613 212.86 800.782 209.814C805.952 206.768 811.574 203.683 817.626 200.572C823.678 197.462 830.16 194.325 837.043 191.177C843.927 188.029 851.211 184.87 858.864 181.717C866.517 178.563 874.539 175.416 882.891 172.293C891.244 169.171 899.927 166.073 908.9 163.022C917.873 159.97 927.135 156.964 936.642 154.026C946.15 151.089 955.901 148.219 965.85 145.44C975.799 142.662 985.944 139.974 996.236 137.401C1006.529 134.828 1016.968 132.37 1027.502 130.05C1038.037 127.73 1048.666 125.548 1059.338 123.526C1070.01 121.505 1080.724 119.644 1091.428 117.965C1102.132 116.287 1112.826 114.79 1123.457 113.495C1134.088 112.2 1144.656 111.107 1155.111 110.233C1165.565 109.358 1175.906 108.703 1186.083 108.281C1196.26 107.858 1206.274 107.669 1216.078 107.724C1225.882 107.779 1235.476 108.079 1244.816 108.629C1254.156 109.18 1263.242 109.982 1272.034 111.039C1280.826 112.096 1289.323 113.408 1297.491 114.973C1305.659 116.539 1313.496 118.358 1320.972 120.426C1328.447 122.494 1335.561 124.81 1342.285 127.366C1349.01 129.921 1355.346 132.715 1361.27 135.735C1367.195 138.755 1372.709 141.999 1377.795 145.452C1382.88 148.904 1387.538 152.563 1391.756 156.409C1395.974 160.254 1399.752 164.285 1403.084 168.477C1406.415 172.67 1409.3 177.023 1411.736 181.509C1414.172 185.996 1416.159 190.615 1417.701 195.338C1419.242 200.061 1420.338 204.887 1420.995 209.784C1421.652 214.682 1421.87 219.651 1421.661 224.659C1421.451 229.667 1420.815 234.713 1419.766 239.765C1418.717 244.817 1417.255 249.875 1415.4 254.905C1413.544 259.936 1411.295 264.939 1408.672 269.883C1406.05 274.826 1403.054 279.711 1399.709 284.506Z"/><path d="M1397.548 291.05C1394.072 295.883 1390.248 300.621 1386.102 305.234C1381.956 309.848 1377.488 314.338 1372.728 318.679C1367.967 323.02 1362.913 327.212 1357.596 331.232C1352.278 335.252 1346.697 339.101 1340.881 342.76C1335.066 346.419 1329.017 349.888 1322.764 353.153C1316.511 356.417 1310.054 359.477 1303.423 362.322C1296.792 365.167 1289.987 367.796 1283.037 370.204C1276.087 372.612 1268.993 374.798 1261.783 376.76C1254.572 378.723 1247.246 380.461 1239.831 381.977C1232.416 383.492 1224.913 384.786 1217.348 385.862C1209.782 386.938 1202.155 387.797 1194.492 388.448C1186.828 389.099 1179.128 389.541 1171.415 389.787C1163.703 390.032 1155.978 390.081 1148.263 389.947C1140.549 389.813 1132.845 389.497 1125.173 389.014C1117.502 388.531 1109.862 387.882 1102.276 387.083C1094.689 386.285 1087.156 385.338 1079.695 384.26C1072.234 383.182 1064.845 381.974 1057.548 380.654C1050.251 379.334 1043.045 377.902 1035.949 376.377C1028.853 374.851 1021.866 373.233 1015.005 371.538C1008.145 369.843 1001.412 368.073 994.822 366.242C988.232 364.412 981.786 362.522 975.5 360.587C969.213 358.652 963.087 356.672 957.138 354.659C951.188 352.647 945.415 350.601 939.833 348.534C934.252 346.466 928.863 344.376 923.681 342.271C918.5 340.167 913.526 338.048 908.776 335.919C904.025 333.79 899.497 331.652 895.208 329.507C890.918 327.362 886.867 325.211 883.068 323.052C879.269 320.894 875.722 318.73 872.442 316.557C869.163 314.384 866.149 312.202 863.416 310.009C860.682 307.815 858.228 305.609 856.066 303.385C853.905 301.162 852.035 298.92 850.469 296.655C848.902 294.389 847.639 292.099 846.689 289.778C845.739 287.457 845.102 285.104 844.786 282.712C844.471 280.32 844.476 277.889 844.809 275.412C845.142 272.935 845.803 270.411 846.795 267.835C847.788 265.259 849.112 262.63 850.769 259.943C852.427 257.257 854.418 254.512 856.742 251.706C859.066 248.9 861.723 246.032 864.71 243.101C867.696 240.17 871.012 237.177 874.651 234.121C878.29 231.065 882.252 227.947 886.528 224.77C890.804 221.593 895.394 218.358 900.285 215.07C905.177 211.781 910.369 208.441 915.848 205.057C921.327 201.673 927.092 198.245 933.125 194.786C939.158 191.327 945.458 187.836 952.005 184.328C958.553 180.82 965.346 177.295 972.362 173.769C979.378 170.244 986.617 166.719 994.051 163.212C1001.486 159.706 1009.116 156.218 1016.914 152.77C1024.711 149.323 1032.676 145.915 1040.777 142.57C1048.878 139.224 1057.115 135.941 1065.456 132.743C1073.797 129.545 1082.242 126.432 1090.757 123.428C1099.271 120.424 1107.856 117.528 1116.476 114.765C1125.097 112.001 1133.752 109.369 1142.408 106.891C1151.063 104.414 1159.719 102.09 1168.339 99.941C1176.959 97.792 1185.544 95.818 1194.059 94.038C1202.573 92.258 1211.017 90.671 1219.357 89.295C1227.696 87.918 1235.931 86.752 1244.027 85.809C1252.124 84.866 1260.082 84.146 1267.871 83.66C1275.659 83.174 1283.277 82.921 1290.695 82.908C1298.113 82.895 1305.331 83.122 1312.32 83.591C1319.309 84.06 1326.07 84.771 1332.576 85.724C1339.082 86.676 1345.334 87.869 1351.307 89.297C1357.281 90.725 1362.976 92.389 1368.372 94.278C1373.769 96.167 1378.866 98.282 1383.646 100.61C1388.426 102.937 1392.888 105.477 1397.018 108.213C1401.147 110.948 1404.944 113.879 1408.395 116.986C1411.846 120.093 1414.952 123.375 1417.702 126.81C1420.452 130.245 1422.846 133.833 1424.877 137.549C1426.909 141.265 1428.577 145.109 1429.878 149.053C1431.18 152.998 1432.113 157.043 1432.677 161.162C1433.241 165.281 1433.436 169.473 1433.261 173.709C1433.086 177.945 1432.542 182.226 1431.631 186.524C1430.72 190.821 1429.443 195.134 1427.804 199.436C1426.164 203.737 1424.163 208.027 1421.807 212.279C1419.45 216.53 1416.739 220.743 1413.68 224.893C1410.622 229.043 1407.218 233.129 1403.477 237.129C1399.736 241.13 1395.66 245.043 1391.259 248.851C1386.858 252.658 1382.134 256.359 1377.099 259.935C1372.064 263.512 1366.718 266.965 1361.078 270.279C1355.438 273.592 1349.503 276.768 1343.289 279.793C1337.075 282.819 1330.583 285.694 1323.831 288.412C1317.079 291.13 1310.066 293.689 1302.814 296.086C1295.561 298.483 1288.067 300.717 1280.354 302.786C1272.641 304.855 1264.709 306.76 1256.579 308.501C1248.45 310.241 1240.124 311.818 1231.624 313.235C1223.125 314.652 1214.453 315.909 1205.633 317.011C1196.814 318.114 1187.847 319.062 1178.76 319.863C1169.673 320.664 1160.465 321.318 1151.166 321.835C1141.866 322.351 1132.475 322.73 1123.023 322.981C1113.57 323.232 1104.055 323.355 1094.511 323.361C1084.966 323.367 1075.391 323.255 1065.819 323.037C1056.247 322.82 1046.677 322.495 1037.144 322.075C1027.611 321.654 1018.115 321.138 1008.691 320.534C999.267 319.931 989.915 319.242 980.67 318.475C971.426 317.708 962.29 316.863 953.298 315.949C944.306 315.034 935.459 314.049 926.794 313.001C918.128 311.953 909.645 310.841 901.38 309.67C893.115 308.498 885.068 307.268 877.277 305.982C869.486 304.697 861.951 303.355 854.706 301.959C847.462 300.563 840.509 299.113 833.882 297.61C827.254 296.106 820.953 294.549 815.01 292.938C809.068 291.326 803.484 289.66 798.29 287.938C793.096 286.215 788.291 284.437 783.905 282.6C779.518 280.763 775.549 278.868 772.023 276.911C768.496 274.955 765.413 272.937 762.793 270.856C760.174 268.775 758.018 266.631 756.344 264.42C754.67 262.21 753.478 259.935 752.78 257.593C752.081 255.25 751.878 252.841 752.176 250.366C752.475 247.891 753.276 245.349 754.583 242.742C755.889 240.136 757.701 237.464 760.017 234.732C762.332 231.999 765.151 229.205 768.465 226.356C771.78 223.507 775.589 220.603 779.882 217.651C784.174 214.699 788.948 211.7 794.186 208.663C799.425 205.627 805.126 202.554 811.268 199.457C817.409 196.36 823.99 193.239 830.981 190.109C837.973 186.979 845.374 183.841 853.152 180.711C860.93 177.581 869.084 174.46 877.575 171.368C886.066 168.275 894.895 165.21 904.018 162.195C913.142 159.18 922.56 156.214 932.226 153.32C941.893 150.426 951.808 147.604 961.922 144.876C972.036 142.149 982.349 139.517 992.81 137.004C1003.271 134.49 1013.88 132.096 1024.583 129.843C1035.286 127.59 1046.083 125.48 1056.921 123.534C1067.759 121.588 1078.637 119.807 1089.501 118.211C1100.366 116.616 1111.216 115.207 1121.999 114.003C1132.782 112.799 1143.498 111.801 1154.093 111.024C1164.689 110.248 1175.164 109.694 1185.469 109.376C1195.775 109.058 1205.909 108.977 1215.826 109.142C1225.742 109.307 1235.441 109.719 1244.876 110.385C1254.312 111.05 1263.485 111.97 1272.354 113.145C1281.223 114.321 1289.788 115.753 1298.014 117.44C1306.239 119.127 1314.124 121.068 1321.637 123.259C1329.15 125.45 1336.291 127.89 1343.032 130.569C1349.774 133.248 1356.116 136.165 1362.037 139.307C1367.958 142.449 1373.457 145.816 1378.519 149.388C1383.581 152.96 1388.205 156.739 1392.38 160.701C1396.555 164.663 1400.28 168.809 1403.55 173.113C1406.82 177.417 1409.635 181.88 1411.993 186.472C1414.351 191.065 1416.252 195.787 1417.701 200.609C1419.149 205.431 1420.145 210.353 1420.696 215.341C1421.247 220.33 1421.354 225.385 1421.028 230.475C1420.703 235.564 1419.946 240.688 1418.773 245.812C1417.6 250.936 1416.011 256.06 1414.026 261.151C1412.041 266.243 1409.66 271.301 1406.906 276.295C1404.152 281.288 1401.024 286.217 1397.548 291.05Z"/><path d="M1395.387 297.594C1391.78 302.465 1387.825 307.234 1383.552 311.874C1379.278 316.514 1374.685 321.024 1369.802 325.378C1364.92 329.733 1359.749 333.932 1354.318 337.954C1348.888 341.975 1343.199 345.82 1337.283 349.468C1331.367 353.117 1325.223 356.569 1318.883 359.811C1312.543 363.054 1306.006 366.085 1299.304 368.897C1292.603 371.708 1285.736 374.298 1278.733 376.662C1271.731 379.026 1264.594 381.163 1257.351 383.071C1250.108 384.979 1242.759 386.659 1235.332 388.112C1227.906 389.564 1220.402 390.791 1212.847 391.796C1205.293 392.801 1197.687 393.586 1190.057 394.159C1182.426 394.731 1174.771 395.093 1167.115 395.254C1159.458 395.416 1151.801 395.379 1144.165 395.157C1136.53 394.935 1128.916 394.528 1121.346 393.953C1113.775 393.379 1106.248 392.636 1098.784 391.744C1091.32 390.852 1083.919 389.81 1076.6 388.637C1069.281 387.465 1062.045 386.161 1054.908 384.746C1047.771 383.332 1040.735 381.806 1033.815 380.187C1026.896 378.568 1020.093 376.857 1013.424 375.071C1006.755 373.285 1000.218 371.425 993.831 369.507C987.444 367.589 981.205 365.613 975.13 363.595C969.055 361.577 963.144 359.515 957.412 357.424C951.68 355.333 946.126 353.212 940.765 351.072C935.404 348.931 930.236 346.771 925.274 344.6C920.313 342.429 915.559 340.246 911.026 338.057C906.492 335.868 902.179 333.673 898.101 331.475C894.022 329.276 890.178 327.075 886.581 324.87C882.984 322.665 879.634 320.457 876.545 318.244C873.455 316.031 870.625 313.812 868.067 311.585C865.51 309.358 863.224 307.121 861.221 304.87C859.218 302.619 857.498 300.353 856.072 298.065C854.646 295.777 853.513 293.468 852.682 291.13C851.851 288.791 851.322 286.423 851.104 284.018C850.885 281.614 850.976 279.171 851.383 276.685C851.79 274.198 852.512 271.666 853.554 269.083C854.596 266.5 855.957 263.865 857.64 261.172C859.323 258.48 861.327 255.73 863.651 252.918C865.976 250.107 868.622 247.234 871.585 244.297C874.548 241.361 877.828 238.361 881.421 235.297C885.013 232.234 888.917 229.107 893.124 225.92C897.331 222.734 901.842 219.486 906.644 216.185C911.446 212.883 916.539 209.527 921.91 206.124C927.281 202.722 932.929 199.274 938.837 195.791C944.746 192.309 950.914 188.791 957.322 185.254C963.73 181.716 970.378 178.158 977.244 174.596C984.109 171.034 991.192 167.469 998.467 163.919C1005.742 160.368 1013.209 156.833 1020.842 153.334C1028.474 149.835 1036.27 146.372 1044.203 142.967C1052.135 139.562 1060.203 136.215 1068.375 132.95C1076.548 129.684 1084.825 126.5 1093.173 123.42C1101.522 120.34 1109.943 117.366 1118.403 114.518C1126.863 111.671 1135.362 108.952 1143.865 106.384C1152.369 103.815 1160.877 101.396 1169.356 99.15C1177.836 96.903 1186.285 94.827 1194.672 92.943C1203.059 91.058 1211.382 89.364 1219.609 87.877C1227.836 86.391 1235.966 85.111 1243.967 84.053C1251.968 82.995 1259.839 82.159 1267.551 81.554C1275.262 80.949 1282.812 80.576 1290.173 80.441C1297.533 80.307 1304.703 80.411 1311.655 80.757C1318.607 81.103 1325.34 81.691 1331.829 82.52C1338.319 83.349 1344.564 84.419 1350.541 85.725C1356.518 87.031 1362.227 88.573 1367.648 90.342C1373.068 92.111 1378.199 94.107 1383.022 96.318C1387.845 98.528 1392.36 100.953 1396.551 103.577C1400.742 106.2 1404.609 109.022 1408.138 112.023C1411.667 115.023 1414.859 118.203 1417.702 121.539C1420.545 124.875 1423.039 128.368 1425.176 131.993C1427.313 135.618 1429.093 139.375 1430.511 143.237C1431.928 147.1 1432.982 151.069 1433.67 155.116C1434.359 159.163 1434.68 163.288 1434.635 167.463C1434.589 171.639 1434.176 175.864 1433.397 180.111C1432.618 184.359 1431.473 188.628 1429.965 192.892C1428.457 197.155 1426.586 201.413 1424.357 205.639C1422.128 209.865 1419.542 214.058 1416.606 218.194C1413.669 222.33 1410.382 226.409 1406.754 230.408C1403.126 234.406 1399.157 238.325 1394.857 242.143C1390.558 245.961 1385.928 249.678 1380.98 253.277C1376.032 256.876 1370.766 260.357 1365.196 263.704C1359.627 267.051 1353.754 270.266 1347.593 273.335C1341.431 276.405 1334.982 279.33 1328.263 282.101C1321.544 284.873 1314.554 287.491 1307.312 289.951C1300.071 292.411 1292.578 294.712 1284.855 296.852C1277.131 298.992 1269.177 300.971 1261.014 302.79C1252.852 304.609 1244.48 306.267 1235.925 307.767C1227.37 309.268 1218.63 310.611 1209.731 311.802C1200.833 312.992 1191.776 314.03 1182.587 314.923C1173.399 315.816 1164.08 316.563 1154.658 317.174C1145.236 317.784 1135.713 318.258 1126.118 318.604C1116.522 318.949 1106.856 319.168 1097.151 319.268C1087.446 319.369 1077.702 319.352 1067.953 319.228C1058.203 319.103 1048.449 318.871 1038.726 318.542C1029.002 318.212 1019.309 317.785 1009.682 317.27C1000.055 316.754 990.495 316.15 981.04 315.467C971.584 314.783 962.233 314.02 953.024 313.184C943.815 312.347 934.748 311.439 925.862 310.463C916.977 309.488 908.272 308.445 899.787 307.341C891.301 306.236 883.036 305.07 875.027 303.844C867.019 302.618 859.269 301.334 851.813 299.991C844.358 298.649 837.198 297.249 830.368 295.793C823.539 294.336 817.041 292.822 810.908 291.25C804.775 289.679 799.008 288.05 793.638 286.361C788.268 284.672 783.296 282.925 778.75 281.115C774.205 279.306 770.086 277.435 766.419 275.501C762.753 273.567 759.539 271.568 756.801 269.505C754.062 267.441 751.798 265.311 750.027 263.114C748.256 260.917 746.978 258.652 746.206 256.32C745.434 253.987 745.169 251.586 745.418 249.118C745.667 246.65 746.431 244.115 747.712 241.514C748.994 238.913 750.793 236.247 753.108 233.519C755.423 230.792 758.253 228.004 761.591 225.16C764.928 222.317 768.773 219.419 773.112 216.474C777.451 213.53 782.284 210.539 787.591 207.513C792.898 204.487 798.679 201.425 804.909 198.342C811.14 195.259 817.82 192.153 824.92 189.042C832.019 185.93 839.537 182.812 847.44 179.706C855.342 176.6 863.628 173.505 872.258 170.442C880.888 167.379 889.863 164.347 899.137 161.368C908.41 158.389 917.984 155.464 927.81 152.613C937.636 149.763 947.714 146.988 957.994 144.313C968.274 141.637 978.755 139.06 989.384 136.606C1000.014 134.152 1010.791 131.821 1021.663 129.636C1032.535 127.451 1043.5 125.412 1054.504 123.541C1065.508 121.671 1076.55 119.969 1087.575 118.458C1098.599 116.946 1109.607 115.624 1120.542 114.511C1131.477 113.398 1142.339 112.494 1153.076 111.816C1163.812 111.138 1174.423 110.685 1184.856 110.472C1195.289 110.258 1205.544 110.284 1215.574 110.56C1225.603 110.835 1235.406 111.36 1244.937 112.14C1254.468 112.921 1263.728 113.957 1272.674 115.251C1281.62 116.546 1290.254 118.098 1298.537 119.906C1306.82 121.715 1314.752 123.779 1322.303 126.093C1329.853 128.407 1337.021 130.97 1343.779 133.772C1350.537 136.574 1356.886 139.615 1362.803 142.879C1368.72 146.144 1374.206 149.632 1379.244 153.324C1384.282 157.017 1388.872 160.914 1393.004 164.993C1397.135 169.072 1400.808 173.333 1404.017 177.749C1407.225 182.165 1409.97 186.737 1412.25 191.436C1414.529 196.134 1416.345 200.96 1417.7 205.881C1419.056 210.802 1419.952 215.818 1420.397 220.898C1420.843 225.977 1420.838 231.119 1420.396 236.291C1419.955 241.462 1419.077 246.662 1417.779 251.858C1416.482 257.054 1414.766 262.245 1412.652 267.397C1410.538 272.55 1408.026 277.664 1405.14 282.707C1402.254 287.75 1398.995 292.723 1395.387 297.594Z"/><path d="M1393.226 304.138C1389.488 309.047 1385.403 313.848 1381.001 318.514C1376.6 323.179 1371.881 327.709 1366.877 332.077C1361.873 336.445 1356.584 340.652 1351.041 344.675C1345.498 348.699 1339.702 352.538 1333.684 356.176C1327.667 359.814 1321.429 363.25 1315.002 366.47C1308.574 369.69 1301.959 372.693 1295.186 375.471C1288.414 378.249 1281.485 380.8 1274.43 383.12C1267.375 385.44 1260.195 387.527 1252.919 389.382C1245.643 391.236 1238.272 392.857 1230.834 394.247C1223.396 395.637 1215.891 396.796 1208.347 397.73C1200.803 398.664 1193.219 399.374 1185.622 399.869C1178.025 400.364 1170.414 400.644 1162.814 400.722C1155.214 400.801 1147.624 400.677 1140.068 400.366C1132.511 400.056 1124.988 399.559 1117.518 398.893C1110.049 398.226 1102.633 397.391 1095.291 396.404C1087.95 395.418 1080.681 394.282 1073.505 393.014C1066.329 391.747 1059.244 390.348 1052.268 388.839C1045.292 387.329 1038.425 385.709 1031.682 383.997C1024.939 382.285 1018.321 380.481 1011.843 378.604C1005.364 376.727 999.025 374.778 992.84 372.772C986.655 370.766 980.624 368.705 974.761 366.603C968.897 364.501 963.201 362.359 957.686 360.189C952.171 358.02 946.837 355.823 941.696 353.61C936.555 351.397 931.608 349.167 926.867 346.929C922.127 344.691 917.592 342.445 913.275 340.195C908.959 337.946 904.861 335.694 900.994 333.443C897.126 331.191 893.489 328.939 890.094 326.687C886.699 324.435 883.547 322.184 880.647 319.931C877.748 317.678 875.101 315.423 872.719 313.162C870.337 310.901 868.219 308.633 866.375 306.355C864.531 304.076 862.962 301.785 861.675 299.475C860.389 297.165 859.386 294.837 858.674 292.481C857.963 290.125 857.543 287.743 857.421 285.325C857.299 282.907 857.476 280.454 857.956 277.957C858.437 275.461 859.221 272.921 860.312 270.331C861.404 267.74 862.802 265.099 864.51 262.401C866.218 259.703 868.235 256.947 870.56 254.131C872.886 251.314 875.52 248.436 878.459 245.493C881.399 242.551 884.644 239.544 888.19 236.474C891.735 233.403 895.582 230.268 899.72 227.071C903.859 223.874 908.289 220.615 913.002 217.3C917.715 213.985 922.709 210.613 927.972 207.192C933.235 203.772 938.766 200.303 944.55 196.797C950.333 193.29 956.369 189.747 962.638 186.179C968.908 182.612 975.411 179.021 982.126 175.423C988.84 171.825 995.768 168.219 1002.883 164.625C1009.999 161.031 1017.303 157.449 1024.769 153.898C1032.236 150.348 1039.865 146.829 1047.629 143.365C1055.393 139.9 1063.291 136.49 1071.295 133.157C1079.299 129.824 1087.407 126.568 1095.59 123.413C1103.773 120.257 1112.03 117.203 1120.33 114.272C1128.63 111.342 1136.971 108.535 1145.323 105.876C1153.675 103.216 1162.036 100.703 1170.374 98.358C1178.712 96.013 1187.027 93.836 1195.286 91.847C1203.544 89.858 1211.747 88.056 1219.861 86.46C1227.975 84.863 1236.001 83.471 1243.906 82.298C1251.811 81.125 1259.596 80.171 1267.23 79.448C1274.864 78.724 1282.347 78.231 1289.65 77.975C1296.953 77.719 1304.075 77.701 1310.989 77.924C1317.904 78.147 1324.61 78.612 1331.082 79.317C1337.555 80.023 1343.794 80.969 1349.775 82.153C1355.755 83.336 1361.479 84.757 1366.923 86.405C1372.367 88.054 1377.532 89.932 1382.398 92.025C1387.264 94.119 1391.832 96.43 1396.084 98.941C1400.337 101.453 1404.274 104.165 1407.881 107.059C1411.488 109.954 1414.766 113.03 1417.702 116.268C1420.638 119.505 1423.232 122.902 1425.475 126.436C1427.718 129.97 1429.609 133.64 1431.143 137.421C1432.676 141.203 1433.851 145.094 1434.664 149.069C1435.476 153.044 1435.925 157.103 1436.009 161.217C1436.092 165.332 1435.811 169.501 1435.163 173.699C1434.516 177.897 1433.503 182.122 1432.126 186.348C1430.749 190.574 1429.008 194.8 1426.907 198.999C1424.806 203.199 1422.346 207.373 1419.531 211.495C1416.716 215.618 1413.547 219.689 1410.032 223.686C1406.516 227.683 1402.654 231.607 1398.456 235.435C1394.257 239.264 1389.722 242.997 1384.861 246.619C1380 250.24 1374.813 253.749 1369.315 257.129C1363.816 260.51 1358.005 263.764 1351.896 266.877C1345.788 269.991 1339.382 272.965 1332.695 275.791C1326.008 278.616 1319.041 281.293 1311.811 283.816C1304.581 286.339 1297.089 288.707 1289.355 290.918C1281.621 293.129 1273.645 295.183 1265.449 297.079C1257.253 298.976 1248.837 300.715 1240.226 302.299C1231.614 303.884 1222.807 305.313 1213.829 306.592C1204.852 307.871 1195.705 308.999 1186.415 309.984C1177.126 310.968 1167.694 311.809 1158.15 312.513C1148.606 313.218 1138.95 313.786 1129.212 314.226C1119.475 314.667 1109.657 314.981 1099.791 315.176C1089.925 315.371 1080.012 315.449 1070.086 315.418C1060.16 315.387 1050.222 315.247 1040.307 315.009C1030.392 314.77 1020.502 314.433 1010.673 314.005C1000.843 313.577 991.076 313.059 981.409 312.459C971.742 311.859 962.176 311.176 952.749 310.418C943.323 309.661 934.037 308.828 924.931 307.925C915.825 307.022 906.899 306.05 898.194 305.012C889.488 303.974 881.003 302.871 872.778 301.706C864.552 300.54 856.587 299.312 848.92 298.024C841.254 296.735 833.886 295.385 826.855 293.975C819.824 292.565 813.129 291.095 806.806 289.563C800.483 288.032 794.532 286.439 788.986 284.785C783.441 283.13 778.3 281.412 773.596 279.631C768.891 277.849 764.622 276.003 760.816 274.091C757.01 272.178 753.666 270.2 750.808 268.153C747.95 266.106 745.578 263.992 743.71 261.807C741.842 259.623 740.478 257.37 739.633 255.047C738.787 252.724 738.46 250.331 738.659 247.871C738.859 245.41 739.585 242.88 740.842 240.285C742.098 237.69 743.885 235.029 746.199 232.307C748.513 229.585 751.355 226.802 754.716 223.964C758.077 221.127 761.958 218.235 766.343 215.298C770.729 212.361 775.619 209.379 780.995 206.363C786.37 203.346 792.231 200.297 798.551 197.227C804.871 194.157 811.65 191.067 818.858 187.974C826.065 184.88 833.7 181.783 841.727 178.7C849.754 175.618 858.173 172.55 866.942 169.516C875.711 166.483 884.83 163.484 894.255 160.541C903.679 157.599 913.409 154.713 923.394 151.907C933.38 149.1 943.621 146.373 954.066 143.749C964.511 141.124 975.16 138.603 985.958 136.209C996.756 133.814 1007.703 131.546 1018.744 129.429C1029.784 127.311 1040.918 125.344 1052.087 123.549C1063.257 121.754 1074.463 120.132 1085.648 118.704C1096.833 117.276 1107.997 116.041 1119.084 115.019C1130.171 113.997 1141.18 113.188 1152.058 112.608C1162.936 112.027 1173.681 111.676 1184.242 111.567C1194.803 111.458 1205.18 111.592 1215.321 111.977C1225.463 112.363 1235.371 113 1244.998 113.896C1254.624 114.791 1263.971 115.944 1272.994 117.357C1282.018 118.771 1290.719 120.443 1299.059 122.373C1307.4 124.303 1315.38 126.489 1322.968 128.926C1330.556 131.363 1337.751 134.05 1344.526 136.975C1351.301 139.901 1357.656 143.065 1363.569 146.451C1369.483 149.838 1374.955 153.448 1379.969 157.261C1384.983 161.074 1389.539 165.09 1393.628 169.285C1397.716 173.481 1401.336 177.856 1404.483 182.385C1407.631 186.913 1410.305 191.594 1412.507 196.399C1414.708 201.204 1416.438 206.132 1417.7 211.152C1418.963 216.172 1419.759 221.284 1420.099 226.454C1420.438 231.624 1420.322 236.853 1419.764 242.106C1419.206 247.36 1418.207 252.637 1416.786 257.905C1415.365 263.172 1413.521 268.429 1411.278 273.643C1409.035 278.857 1406.392 284.026 1403.374 289.119C1400.357 294.212 1396.965 299.229 1393.226 304.138Z"/><path d="M1391.065 310.682C1387.195 315.629 1382.98 320.462 1378.451 325.154C1373.921 329.845 1369.078 334.394 1363.952 338.776C1358.827 343.158 1353.419 347.372 1347.764 351.397C1342.108 355.422 1336.205 359.257 1330.086 362.884C1323.968 366.511 1317.635 369.931 1311.12 373.128C1304.606 376.326 1297.911 379.301 1291.068 382.046C1284.225 384.79 1277.233 387.302 1270.126 389.578C1263.019 391.853 1255.795 393.892 1248.487 395.692C1241.178 397.492 1233.784 399.055 1226.335 400.382C1218.885 401.709 1211.38 402.8 1203.846 403.664C1196.313 404.527 1188.751 405.163 1181.187 405.58C1173.623 405.997 1166.057 406.196 1158.513 406.19C1150.969 406.185 1143.447 405.975 1135.97 405.576C1128.492 405.177 1121.059 404.59 1113.69 403.832C1106.322 403.074 1099.019 402.145 1091.799 401.065C1084.58 399.985 1077.444 398.754 1070.41 397.391C1063.376 396.029 1056.443 394.535 1049.628 392.931C1042.812 391.327 1036.114 389.612 1029.548 387.807C1022.982 386.001 1016.549 384.105 1010.261 382.137C1003.974 380.169 997.832 378.13 991.85 376.037C985.867 373.944 980.044 371.796 974.391 369.611C968.739 367.426 963.258 365.202 957.961 362.954C952.663 360.706 947.548 358.434 942.628 356.148C937.707 353.862 932.981 351.562 928.46 349.258C923.94 346.953 919.625 344.643 915.525 342.334C911.426 340.024 907.543 337.716 903.887 335.41C900.23 333.105 896.801 330.803 893.608 328.504C890.415 326.206 887.459 323.911 884.749 321.618C882.04 319.325 879.577 317.033 877.371 314.738C875.165 312.443 873.215 310.146 871.53 307.839C869.845 305.533 868.425 303.217 867.279 300.885C866.132 298.554 865.259 296.205 864.667 293.833C864.075 291.46 863.763 289.062 863.738 286.631C863.714 284.201 863.976 281.736 864.53 279.23C865.084 276.724 865.93 274.176 867.071 271.579C868.212 268.981 869.648 266.333 871.381 263.629C873.114 260.925 875.143 258.165 877.469 255.343C879.795 252.521 882.418 249.638 885.334 246.689C888.25 243.741 891.46 240.728 894.959 237.65C898.458 234.572 902.246 231.428 906.316 228.221C910.386 225.014 914.737 221.744 919.361 218.415C923.984 215.086 928.879 211.698 934.034 208.26C939.189 204.821 944.603 201.332 950.262 197.802C955.921 194.272 961.824 190.702 967.955 187.105C974.085 183.508 980.443 179.884 987.007 176.25C993.572 172.615 1000.343 168.97 1007.299 165.332C1014.255 161.694 1021.396 158.064 1028.697 154.462C1035.999 150.86 1043.46 147.286 1051.055 143.762C1058.65 140.238 1066.38 136.765 1074.214 133.364C1082.049 129.963 1089.99 126.636 1098.007 123.405C1106.024 120.174 1114.118 117.04 1122.257 114.026C1130.396 111.012 1138.581 108.118 1146.781 105.368C1154.98 102.617 1163.194 100.009 1171.391 97.566C1179.588 95.123 1187.768 92.845 1195.899 90.751C1204.03 88.658 1212.112 86.749 1220.113 85.042C1228.115 83.335 1236.036 81.83 1243.846 80.543C1251.655 79.255 1259.353 78.184 1266.91 77.342C1274.467 76.499 1281.882 75.885 1289.127 75.508C1296.372 75.131 1303.447 74.99 1310.324 75.09C1317.201 75.191 1323.88 75.532 1330.336 76.114C1336.791 76.696 1343.023 77.52 1349.008 78.581C1354.993 79.642 1360.73 80.94 1366.198 82.469C1371.666 83.997 1376.865 85.756 1381.774 87.733C1386.684 89.71 1391.304 91.906 1395.618 94.305C1399.932 96.705 1403.939 99.308 1407.624 102.096C1411.31 104.884 1414.673 107.858 1417.702 110.996C1420.731 114.134 1423.425 117.436 1425.773 120.88C1428.122 124.323 1430.125 127.906 1431.775 131.606C1433.425 135.305 1434.721 139.12 1435.657 143.023C1436.593 146.926 1437.17 150.918 1437.383 154.971C1437.596 159.025 1437.445 163.139 1436.929 167.287C1436.414 171.435 1435.533 175.616 1434.287 179.804C1433.041 183.992 1431.431 188.186 1429.458 192.36C1427.485 196.533 1425.149 200.687 1422.456 204.796C1419.763 208.905 1416.712 212.969 1413.309 216.965C1409.906 220.96 1406.152 224.888 1402.054 228.727C1397.957 232.566 1393.516 236.317 1388.742 239.96C1383.968 243.604 1378.861 247.14 1373.433 250.555C1368.005 253.969 1362.256 257.262 1356.2 260.42C1350.144 263.577 1343.781 266.601 1337.127 269.48C1330.473 272.36 1323.528 275.095 1316.31 277.681C1309.092 280.266 1301.6 282.702 1293.856 284.984C1286.111 287.266 1278.113 289.395 1269.884 291.369C1261.655 293.343 1253.194 295.164 1244.526 296.832C1235.859 298.499 1226.983 300.015 1217.927 301.382C1208.871 302.749 1199.633 303.968 1190.243 305.045C1180.852 306.121 1171.309 307.054 1161.642 307.853C1151.976 308.651 1142.187 309.314 1132.307 309.849C1122.428 310.385 1112.458 310.793 1102.431 311.084C1092.405 311.374 1082.322 311.545 1072.22 311.608C1062.117 311.67 1051.994 311.623 1041.888 311.475C1031.783 311.328 1021.695 311.08 1011.663 310.74C1001.632 310.4 991.657 309.968 981.778 309.451C971.9 308.934 962.119 308.333 952.475 307.653C942.832 306.974 933.326 306.217 924 305.387C914.673 304.557 905.526 303.655 896.601 302.683C887.675 301.712 878.97 300.673 870.528 299.568C862.085 298.462 853.905 297.291 846.027 296.056C838.15 294.821 830.575 293.521 823.342 292.158C816.108 290.795 809.217 289.368 802.704 287.876C796.19 286.385 790.056 284.829 784.335 283.208C778.613 281.587 773.305 279.9 768.441 278.146C763.578 276.392 759.159 274.571 755.213 272.68C751.266 270.79 747.793 268.831 744.815 266.802C741.838 264.772 739.357 262.672 737.392 260.501C735.427 258.33 733.978 256.087 733.059 253.774C732.14 251.461 731.751 249.077 731.901 246.623C732.051 244.169 732.74 241.646 733.971 239.056C735.203 236.467 736.976 233.811 739.29 231.094C741.604 228.378 744.457 225.6 747.841 222.768C751.226 219.936 755.142 217.051 759.574 214.121C764.006 211.192 768.955 208.218 774.399 205.212C779.843 202.206 785.783 199.168 792.193 196.112C798.602 193.056 805.48 189.982 812.796 186.906C820.111 183.831 827.863 180.754 836.015 177.695C844.167 174.636 852.717 171.594 861.625 168.59C870.533 165.587 879.798 162.621 889.373 159.715C898.948 156.809 908.833 153.963 918.978 151.2C929.123 148.437 939.527 145.758 950.138 143.185C960.749 140.612 971.565 138.146 982.532 135.811C993.498 133.476 1004.615 131.272 1015.824 129.222C1027.033 127.171 1038.335 125.276 1049.67 123.557C1061.006 121.837 1072.376 120.295 1083.721 118.95C1095.066 117.605 1106.387 116.458 1117.626 115.527C1128.865 114.596 1140.022 113.881 1151.041 113.399C1162.059 112.917 1172.94 112.667 1183.629 112.663C1194.318 112.658 1204.815 112.899 1215.069 113.395C1225.324 113.89 1235.336 114.641 1245.058 115.651C1254.781 116.661 1264.214 117.932 1273.314 119.464C1282.415 120.995 1291.184 122.788 1299.582 124.84C1307.98 126.891 1316.008 129.2 1323.634 131.76C1331.259 134.32 1338.481 137.13 1345.273 140.178C1352.064 143.227 1358.426 146.514 1364.336 150.024C1370.246 153.533 1375.703 157.264 1380.694 161.197C1385.684 165.13 1390.207 169.265 1394.252 173.578C1398.297 177.89 1401.864 182.38 1404.95 187.02C1408.036 191.661 1410.64 196.451 1412.764 201.362C1414.887 206.273 1416.531 211.304 1417.7 216.423C1418.87 221.543 1419.566 226.75 1419.8 232.011C1420.034 237.272 1419.806 242.587 1419.132 247.922C1418.458 253.257 1417.338 258.612 1415.793 263.951C1414.248 269.29 1412.277 274.614 1409.904 279.889C1407.532 285.163 1404.757 290.389 1401.608 295.532C1398.459 300.674 1394.935 305.735 1391.065 310.682Z"/><path d="M1388.904 317.226C1384.903 322.21 1380.558 327.076 1375.9 331.793C1371.243 336.511 1366.274 341.08 1361.027 345.475C1355.78 349.871 1350.255 354.092 1344.487 358.119C1338.718 362.145 1332.707 365.975 1326.488 369.592C1320.268 373.208 1313.841 376.611 1307.239 379.787C1300.638 382.962 1293.864 385.91 1286.95 388.62C1280.036 391.331 1272.982 393.804 1265.822 396.036C1258.662 398.267 1251.396 400.256 1244.055 402.003C1236.713 403.749 1229.297 405.253 1221.836 406.517C1214.375 407.781 1206.869 408.805 1199.346 409.598C1191.823 410.39 1184.283 410.951 1176.752 411.29C1169.222 411.629 1161.701 411.747 1154.213 411.658C1146.725 411.569 1139.271 411.273 1131.872 410.786C1124.473 410.299 1117.13 409.621 1109.863 408.771C1102.596 407.921 1095.404 406.9 1088.307 405.726C1081.21 404.552 1074.207 403.226 1067.315 401.768C1060.423 400.311 1053.642 398.723 1046.987 397.024C1040.333 395.325 1033.804 393.516 1027.415 391.617C1021.026 389.718 1014.777 387.729 1008.68 385.67C1002.583 383.611 996.639 381.483 990.859 379.302C985.079 377.121 979.463 374.888 974.022 372.619C968.581 370.35 963.315 368.046 958.235 365.719C953.154 363.393 948.259 361.045 943.559 358.686C938.859 356.327 934.354 353.958 930.053 351.586C925.753 349.215 921.657 346.842 917.775 344.472C913.893 342.103 910.225 339.737 906.78 337.378C903.334 335.019 900.112 332.667 897.121 330.322C894.13 327.977 891.371 325.638 888.852 323.305C886.333 320.972 884.054 318.643 882.023 316.315C879.992 313.986 878.21 311.658 876.684 309.324C875.158 306.99 873.888 304.65 872.882 302.296C871.876 299.942 871.133 297.574 870.66 295.184C870.186 292.794 869.983 290.382 870.056 287.938C870.128 285.494 870.476 283.019 871.103 280.503C871.731 277.987 872.639 275.431 873.829 272.826C875.02 270.221 876.493 267.568 878.251 264.858C880.009 262.148 882.052 259.383 884.378 256.556C886.705 253.728 889.316 250.839 892.208 247.885C895.101 244.931 898.276 241.912 901.728 238.826C905.181 235.741 908.911 232.589 912.912 229.372C916.913 226.155 921.185 222.873 925.719 219.53C930.253 216.188 935.049 212.784 940.096 209.328C945.143 205.871 950.44 202.361 955.975 198.807C961.509 195.254 967.28 191.657 973.271 188.031C979.263 184.404 985.475 180.747 991.889 177.076C998.303 173.405 1004.919 169.72 1011.715 166.038C1018.512 162.357 1025.49 158.679 1032.625 155.026C1039.761 151.372 1047.055 147.743 1054.481 144.16C1061.908 140.577 1069.468 137.039 1077.134 133.571C1084.8 130.103 1092.573 126.704 1100.424 123.397C1108.275 120.091 1116.205 116.877 1124.184 113.78C1132.163 110.682 1140.191 107.701 1148.238 104.86C1156.286 102.018 1164.353 99.316 1172.409 96.775C1180.465 94.234 1188.51 91.854 1196.513 89.656C1204.516 87.458 1212.477 85.441 1220.366 83.624C1228.255 81.807 1236.071 80.19 1243.785 78.787C1251.499 77.384 1259.11 76.196 1266.59 75.235C1274.07 74.274 1281.417 73.54 1288.605 73.042C1295.792 72.543 1302.819 72.28 1309.658 72.257C1316.498 72.234 1323.15 72.452 1329.589 72.911C1336.028 73.37 1342.253 74.07 1348.242 75.009C1354.23 75.947 1359.981 77.124 1365.473 78.532C1370.965 79.941 1376.197 81.581 1381.15 83.441C1386.103 85.301 1390.776 87.382 1395.151 89.67C1399.526 91.957 1403.604 94.451 1407.367 97.133C1411.131 99.815 1414.58 102.686 1417.702 105.725C1420.824 108.764 1423.618 111.971 1426.072 115.323C1428.526 118.675 1430.641 122.172 1432.407 125.79C1434.173 129.407 1435.59 133.145 1436.65 136.976C1437.71 140.808 1438.414 144.733 1438.757 148.726C1439.099 152.718 1439.08 156.777 1438.695 160.875C1438.311 164.973 1437.563 169.11 1436.448 173.26C1435.333 177.41 1433.853 181.572 1432.008 185.72C1430.163 189.868 1427.953 194.002 1425.381 198.097C1422.81 202.192 1419.876 206.249 1416.586 210.243C1413.296 214.237 1409.649 218.17 1405.653 222.019C1401.656 225.869 1397.31 229.636 1392.623 233.302C1387.936 236.968 1382.908 240.532 1377.551 243.98C1372.194 247.428 1366.507 250.76 1360.504 253.962C1354.5 257.164 1348.18 260.236 1341.559 263.17C1334.938 266.103 1328.015 268.897 1320.809 271.546C1313.602 274.194 1306.111 276.697 1298.356 279.05C1290.601 281.403 1282.581 283.606 1274.319 285.658C1266.056 287.711 1257.551 289.612 1248.827 291.364C1240.103 293.115 1231.16 294.717 1222.025 296.173C1212.89 297.628 1203.562 298.937 1194.07 300.105C1184.579 301.273 1174.923 302.3 1165.134 303.192C1155.346 304.084 1145.424 304.842 1135.402 305.472C1125.38 306.103 1115.258 306.606 1105.072 306.991C1094.885 307.376 1084.633 307.642 1074.353 307.798C1064.074 307.953 1053.766 307.999 1043.47 307.942C1033.173 307.886 1022.888 307.728 1012.654 307.475C1002.42 307.223 992.237 306.876 982.148 306.443C972.058 306.009 962.062 305.489 952.201 304.888C942.34 304.288 932.615 303.606 923.068 302.849C913.522 302.092 904.154 301.259 895.008 300.355C885.862 299.45 876.937 298.474 868.278 297.429C859.618 296.384 851.223 295.27 843.134 294.088C835.046 292.906 827.264 291.657 819.828 290.341C812.393 289.024 805.305 287.641 798.601 286.189C791.898 284.738 785.58 283.219 779.683 281.632C773.786 280.044 768.31 278.388 763.287 276.661C758.265 274.935 753.696 273.138 749.609 271.27C745.523 269.402 741.919 267.462 738.823 265.45C735.726 263.438 733.137 261.353 731.075 259.194C729.013 257.036 727.478 254.805 726.485 252.501C725.493 250.198 725.042 247.822 725.142 245.375C725.243 242.928 725.894 240.411 727.101 237.828C728.307 235.244 730.068 232.593 732.381 229.882C734.694 227.17 737.559 224.398 740.967 221.572C744.375 218.746 748.326 215.867 752.804 212.945C757.283 210.023 762.29 207.058 767.803 204.062C773.316 201.066 779.336 198.039 785.834 194.997C792.333 191.954 799.31 188.896 806.734 185.839C814.157 182.781 822.026 179.725 830.303 176.69C838.579 173.654 847.262 170.639 856.309 167.665C865.356 164.69 874.766 161.757 884.491 158.888C894.217 156.019 904.258 153.213 914.562 150.494C924.866 147.774 935.434 145.142 946.21 142.621C956.986 140.1 967.97 137.689 979.106 135.414C990.241 133.138 1001.527 130.997 1012.905 129.014C1024.282 127.032 1035.752 125.208 1047.254 123.564C1058.755 121.921 1070.289 120.458 1081.794 119.196C1093.3 117.935 1104.778 116.875 1116.168 116.035C1127.559 115.195 1138.863 114.575 1150.023 114.191C1161.183 113.807 1172.199 113.658 1183.015 113.758C1193.832 113.858 1204.45 114.207 1214.817 114.812C1225.184 115.418 1235.301 116.281 1245.119 117.406C1254.937 118.532 1264.457 119.919 1273.635 121.57C1282.813 123.22 1291.649 125.133 1300.105 127.306C1308.561 129.479 1316.636 131.91 1324.299 134.593C1331.962 137.276 1339.211 140.21 1346.019 143.382C1352.828 146.554 1359.196 149.964 1365.102 153.596C1371.008 157.227 1376.452 161.08 1381.418 165.134C1386.385 169.187 1390.874 173.441 1394.875 177.87C1398.877 182.299 1402.392 186.904 1405.417 191.656C1408.441 196.409 1410.975 201.309 1413.021 206.326C1415.066 211.343 1416.623 216.477 1417.7 221.695C1418.777 226.913 1419.373 232.215 1419.501 237.567C1419.63 242.919 1419.29 248.321 1418.5 253.738C1417.71 259.155 1416.469 264.586 1414.8 269.997C1413.13 275.408 1411.032 280.799 1408.53 286.135C1406.028 291.47 1403.123 296.751 1399.842 301.944C1396.561 307.136 1392.905 312.241 1388.904 317.226Z"/><path d="M1386.743 323.769C1382.611 328.792 1378.135 333.69 1373.35 338.433C1368.565 343.176 1363.47 347.765 1358.102 352.174C1352.733 356.583 1347.09 360.813 1341.209 364.84C1335.329 368.868 1329.21 372.693 1322.889 376.3C1316.569 379.906 1310.046 383.292 1303.358 386.445C1296.67 389.598 1289.816 392.518 1282.831 395.195C1275.847 397.872 1268.731 400.306 1261.519 402.494C1254.306 404.681 1246.997 406.621 1239.623 408.313C1232.249 410.006 1224.81 411.451 1217.337 412.652C1209.865 413.853 1202.358 414.81 1194.845 415.532C1187.333 416.254 1179.815 416.739 1172.318 417.001C1164.82 417.262 1157.344 417.299 1149.912 417.126C1142.48 416.953 1135.094 416.571 1127.774 415.995C1120.454 415.42 1113.201 414.652 1106.035 413.711C1098.869 412.769 1091.79 411.654 1084.815 410.386C1077.84 409.118 1070.97 407.698 1064.22 406.146C1057.471 404.593 1050.842 402.91 1044.347 401.116C1037.853 399.322 1031.493 397.419 1025.281 395.427C1019.069 393.434 1013.004 391.353 1007.099 389.203C1001.193 387.054 995.446 384.835 989.868 382.566C984.291 380.298 978.882 377.979 973.653 375.627C968.423 373.275 963.372 370.889 958.509 368.484C953.646 366.08 948.97 363.656 944.49 361.224C940.011 358.792 935.727 356.353 931.646 353.915C927.566 351.477 923.69 349.04 920.025 346.61C916.36 344.181 912.907 341.758 909.673 339.346C906.438 336.933 903.423 334.531 900.634 332.139C897.845 329.747 895.283 327.366 892.954 324.992C890.625 322.619 888.53 320.253 886.675 317.891C884.82 315.529 883.206 313.17 881.839 310.809C880.471 308.447 879.352 306.082 878.485 303.706C877.619 301.33 877.006 298.943 876.652 296.536C876.298 294.129 876.204 291.701 876.373 289.244C876.542 286.788 876.976 284.301 877.677 281.776C878.378 279.251 879.348 276.686 880.588 274.074C881.828 271.462 883.339 268.802 885.122 266.087C886.905 263.371 888.96 260.6 891.287 257.768C893.614 254.935 896.214 252.041 899.083 249.081C901.952 246.122 905.092 243.096 908.498 240.003C911.903 236.91 915.575 233.749 919.508 230.522C923.44 227.295 927.633 224.002 932.077 220.645C936.522 217.289 941.219 213.87 946.158 210.395C951.097 206.92 956.277 203.39 961.687 199.813C967.097 196.236 972.735 192.613 978.588 188.956C984.441 185.3 990.507 181.611 996.771 177.903C1003.034 174.196 1009.494 170.47 1016.131 166.745C1022.769 163.02 1029.583 159.295 1036.553 155.59C1043.524 151.885 1050.649 148.2 1057.908 144.557C1065.166 140.915 1072.556 137.314 1080.053 133.778C1087.551 130.243 1095.156 126.772 1102.841 123.39C1110.526 120.008 1118.292 116.715 1126.11 113.534C1133.929 110.353 1141.801 107.284 1149.696 104.352C1157.592 101.419 1165.512 98.622 1173.427 95.983C1181.341 93.344 1189.251 90.863 1197.126 88.56C1205.001 86.258 1212.842 84.134 1220.618 82.207C1228.394 80.28 1236.106 78.549 1243.724 77.032C1251.343 75.514 1258.867 74.209 1266.27 73.129C1273.672 72.05 1280.952 71.195 1288.082 70.575C1295.211 69.955 1302.191 69.569 1308.993 69.423C1315.795 69.278 1322.42 69.372 1328.842 69.707C1335.264 70.043 1341.483 70.62 1347.475 71.436C1353.468 72.253 1359.233 73.308 1364.748 74.596C1370.264 75.884 1375.53 77.405 1380.526 79.149C1385.522 80.892 1390.248 82.859 1394.685 85.034C1399.121 87.209 1403.269 89.593 1407.11 92.169C1410.952 94.746 1414.487 97.514 1417.702 100.453C1420.917 103.393 1423.811 106.505 1426.371 109.766C1428.931 113.028 1431.157 116.438 1433.039 119.974C1434.921 123.51 1436.459 127.17 1437.643 130.93C1438.828 134.69 1439.659 138.549 1440.13 142.48C1440.602 146.411 1440.714 150.414 1440.462 154.462C1440.209 158.511 1439.592 162.604 1438.609 166.716C1437.626 170.828 1436.276 174.958 1434.558 179.08C1432.841 183.202 1430.756 187.317 1428.306 191.398C1425.856 195.48 1423.041 199.528 1419.863 203.521C1416.686 207.514 1413.146 211.451 1409.251 215.312C1405.355 219.172 1401.104 222.955 1396.504 226.643C1391.904 230.332 1386.956 233.924 1381.669 237.406C1376.383 240.887 1370.758 244.258 1364.807 247.504C1358.857 250.75 1352.58 253.872 1345.991 256.859C1339.403 259.846 1332.502 262.699 1325.307 265.411C1318.112 268.122 1310.622 270.692 1302.856 273.116C1295.091 275.54 1287.049 277.818 1278.754 279.948C1270.458 282.078 1261.908 284.06 1253.128 285.896C1244.347 287.731 1235.337 289.419 1226.123 290.963C1216.909 292.507 1207.491 293.906 1197.898 295.166C1188.305 296.425 1178.538 297.545 1168.627 298.531C1158.715 299.517 1148.661 300.37 1138.497 301.095C1128.333 301.821 1118.059 302.419 1107.712 302.899C1097.364 303.378 1086.943 303.739 1076.487 303.988C1066.03 304.237 1055.538 304.375 1045.051 304.409C1034.564 304.444 1024.081 304.375 1013.645 304.21C1003.208 304.045 992.818 303.785 982.517 303.435C972.216 303.085 962.005 302.646 951.927 302.123C941.848 301.601 931.904 300.995 922.137 300.311C912.37 299.627 902.781 298.864 893.415 298.026C884.048 297.188 874.905 296.276 866.028 295.291C857.151 294.306 848.541 293.249 840.242 292.12C831.942 290.992 823.952 289.793 816.315 288.523C808.678 287.254 801.392 285.913 794.499 284.502C787.605 283.091 781.104 281.609 775.031 280.055C768.958 278.501 763.314 276.875 758.133 275.177C752.951 273.478 748.232 271.706 744.006 269.86C739.78 268.014 736.046 266.094 732.83 264.098C729.615 262.103 726.917 260.033 724.758 257.888C722.599 255.743 720.978 253.523 719.912 251.229C718.845 248.934 718.333 246.567 718.384 244.127C718.435 241.688 719.049 239.177 720.23 236.599C721.412 234.021 723.16 231.376 725.472 228.67C727.784 225.963 730.661 223.196 734.092 220.376C737.524 217.556 741.51 214.683 746.035 211.769C750.561 208.854 755.625 205.897 761.207 202.911C766.789 199.925 772.888 196.91 779.476 193.881C786.064 190.853 793.14 187.81 800.672 184.771C808.203 181.732 816.189 178.697 824.59 175.684C832.991 172.672 841.807 169.683 850.992 166.739C860.178 163.794 869.734 160.894 879.61 158.061C889.486 155.228 899.682 152.462 910.146 149.787C920.61 147.112 931.341 144.527 942.282 142.057C953.224 139.587 964.376 137.232 975.679 135.016C986.983 132.8 998.439 130.722 1009.985 128.807C1021.532 126.892 1033.169 125.14 1044.837 123.572C1056.504 122.004 1068.202 120.62 1079.867 119.442C1091.533 118.265 1103.168 117.292 1114.711 116.543C1126.253 115.794 1137.705 115.269 1149.005 114.983C1160.306 114.696 1171.457 114.649 1182.402 114.854C1193.346 115.058 1204.085 115.514 1214.565 116.23C1225.045 116.946 1235.266 117.922 1245.18 119.162C1255.093 120.402 1264.7 121.907 1273.955 123.676C1283.21 125.445 1292.114 127.479 1300.627 129.773C1309.141 132.067 1317.265 134.621 1324.964 137.427C1332.664 140.232 1339.941 143.29 1346.766 146.585C1353.592 149.88 1359.966 153.414 1365.869 157.168C1371.771 160.922 1377.201 164.897 1382.143 169.07C1387.086 173.244 1391.541 177.616 1395.499 182.162C1399.458 186.708 1402.92 191.427 1405.883 196.292C1408.846 201.156 1411.31 206.166 1413.277 211.289C1415.245 216.412 1416.716 221.649 1417.7 226.966C1418.684 232.283 1419.18 237.681 1419.203 243.124C1419.225 248.567 1418.774 254.055 1417.868 259.554C1416.961 265.052 1415.6 270.561 1413.807 276.044C1412.013 281.527 1409.788 286.984 1407.156 292.381C1404.525 297.777 1401.488 303.114 1398.076 308.356C1394.663 313.598 1390.875 318.747 1386.743 323.769Z"/><path d="M1384.582 330.313C1380.319 335.374 1375.713 340.304 1370.8 345.073C1365.887 349.842 1360.667 354.45 1355.177 358.873C1349.686 363.296 1343.926 367.533 1337.932 371.562C1331.939 375.591 1325.712 379.412 1319.291 383.007C1312.869 386.603 1306.252 389.973 1299.477 393.103C1292.702 396.234 1285.769 399.126 1278.713 401.769C1271.658 404.413 1264.48 406.808 1257.215 408.952C1249.95 411.095 1242.597 412.986 1235.191 414.624C1227.784 416.262 1220.323 417.649 1212.839 418.787C1205.354 419.925 1197.847 420.815 1190.345 421.466C1182.843 422.117 1175.347 422.528 1167.883 422.711C1160.419 422.895 1152.987 422.851 1145.611 422.594C1138.236 422.338 1130.917 421.869 1123.676 421.205C1116.435 420.541 1109.273 419.683 1102.208 418.65C1095.143 417.617 1088.175 416.409 1081.323 415.047C1074.471 413.685 1067.733 412.17 1061.126 410.523C1054.518 408.876 1048.041 407.097 1041.707 405.208C1035.373 403.32 1029.183 401.322 1023.148 399.237C1017.112 397.151 1011.232 394.977 1005.517 392.736C999.802 390.496 994.253 388.188 988.878 385.831C983.502 383.475 978.302 381.071 973.283 378.635C968.265 376.2 963.429 373.733 958.783 371.25C954.137 368.766 949.681 366.266 945.422 363.762C941.162 361.257 937.099 358.748 933.239 356.244C929.38 353.739 925.723 351.239 922.275 348.749C918.827 346.259 915.589 343.779 912.566 341.313C909.542 338.848 906.734 336.395 904.148 333.956C901.561 331.518 899.195 329.093 897.056 326.679C894.917 324.266 893.006 321.863 891.327 319.468C889.648 317.072 888.201 314.683 886.993 312.293C885.785 309.904 884.815 307.514 884.089 305.116C883.362 302.718 882.879 300.312 882.645 297.887C882.41 295.463 882.424 293.021 882.69 290.551C882.957 288.081 883.476 285.584 884.251 283.049C885.026 280.514 886.057 277.941 887.346 275.322C888.636 272.703 890.184 270.036 891.992 267.315C893.8 264.594 895.868 261.818 898.196 258.98C900.524 256.143 903.112 253.243 905.958 250.278C908.804 247.312 911.908 244.28 915.267 241.179C918.626 238.079 922.24 234.91 926.103 231.673C929.967 228.436 934.08 225.13 938.436 221.761C942.791 218.391 947.389 214.956 952.22 211.463C957.051 207.97 962.114 204.418 967.399 200.818C972.684 197.218 978.191 193.568 983.904 189.882C989.618 186.196 995.539 182.474 1001.652 178.73C1007.765 174.986 1014.07 171.221 1020.547 167.452C1027.025 163.683 1033.677 159.91 1040.481 156.154C1047.286 152.397 1054.244 148.657 1061.334 144.955C1068.423 141.253 1075.644 137.589 1082.973 133.985C1090.302 130.382 1097.738 126.84 1105.258 123.382C1112.777 119.925 1120.379 116.552 1128.037 113.287C1135.696 110.023 1143.41 106.867 1151.154 103.844C1158.898 100.82 1166.67 97.928 1174.444 95.191C1182.218 92.454 1189.993 89.872 1197.74 87.465C1205.487 85.058 1213.207 82.826 1220.87 80.789C1228.534 78.752 1236.141 76.909 1243.664 75.276C1251.186 73.644 1258.624 72.222 1265.95 71.023C1273.275 69.825 1280.487 68.85 1287.559 68.108C1294.631 67.367 1301.563 66.859 1308.327 66.59C1315.092 66.321 1321.69 66.292 1328.095 66.504C1334.5 66.717 1340.713 67.17 1346.709 67.864C1352.705 68.558 1358.484 69.492 1364.024 70.66C1369.563 71.828 1374.863 73.23 1379.902 74.857C1384.942 76.483 1389.72 78.335 1394.218 80.398C1398.716 82.461 1402.934 84.736 1406.853 87.206C1410.773 89.676 1414.394 92.341 1417.702 95.182C1421.01 98.023 1424.003 101.039 1426.669 104.21C1429.335 107.38 1431.673 110.704 1433.671 114.158C1435.67 117.612 1437.328 121.196 1438.636 124.884C1439.945 128.572 1440.904 132.364 1441.504 136.234C1442.105 140.104 1442.348 144.052 1442.228 148.05C1442.107 152.049 1441.622 156.099 1440.77 160.172C1439.918 164.246 1438.698 168.344 1437.109 172.44C1435.519 176.537 1433.56 180.631 1431.232 184.699C1428.903 188.767 1426.205 192.808 1423.141 196.8C1420.076 200.791 1416.644 204.733 1412.849 208.604C1409.055 212.475 1404.898 216.275 1400.385 219.985C1395.872 223.696 1391.003 227.316 1385.788 230.831C1380.572 234.346 1375.009 237.756 1369.111 241.046C1363.213 244.336 1356.979 247.507 1350.423 250.548C1343.867 253.59 1336.989 256.501 1329.806 259.276C1322.622 262.05 1315.133 264.687 1307.357 267.182C1299.581 269.677 1291.517 272.029 1283.188 274.237C1274.859 276.445 1266.265 278.509 1257.428 280.428C1248.592 282.347 1239.514 284.121 1230.221 285.753C1220.928 287.385 1211.419 288.875 1201.726 290.226C1192.032 291.578 1182.152 292.791 1172.119 293.871C1162.085 294.951 1151.898 295.898 1141.592 296.718C1131.285 297.538 1120.86 298.232 1110.352 298.806C1099.844 299.381 1089.254 299.835 1078.62 300.178C1067.987 300.52 1057.311 300.751 1046.632 300.876C1035.954 301.002 1025.274 301.023 1014.635 300.945C1003.996 300.868 993.399 300.693 982.886 300.427C972.374 300.16 961.948 299.802 951.652 299.358C941.357 298.914 931.193 298.384 921.205 297.773C911.218 297.161 901.408 296.468 891.822 295.697C882.235 294.926 872.872 294.077 863.778 293.153C854.684 292.228 845.859 291.227 837.349 290.153C828.838 289.078 820.641 287.929 812.802 286.706C804.962 285.483 797.48 284.186 790.397 282.815C783.313 281.444 776.628 279.999 770.379 278.479C764.13 276.958 758.319 275.363 752.978 273.692C747.638 272.021 742.769 270.274 738.403 268.45C734.036 266.626 730.173 264.725 726.838 262.747C723.503 260.769 720.697 258.713 718.441 256.581C716.184 254.449 714.478 252.24 713.338 249.956C712.198 247.671 711.624 245.312 711.625 242.879C711.627 240.447 712.204 237.943 713.36 235.37C714.516 232.798 716.251 230.158 718.563 227.457C720.875 224.756 723.763 221.994 727.218 219.18C730.672 216.366 734.694 213.499 739.266 210.592C743.838 207.685 748.961 204.737 754.611 201.761C760.262 198.785 766.44 195.781 773.117 192.766C779.795 189.751 786.971 186.724 794.61 183.703C802.249 180.682 810.352 177.668 818.878 174.679C827.403 171.691 836.351 168.728 845.676 165.813C855 162.898 864.701 160.031 874.728 157.235C884.755 154.438 895.107 151.712 905.73 149.08C916.353 146.449 927.247 143.912 938.354 141.493C949.461 139.075 960.781 136.775 972.253 134.618C983.726 132.462 995.35 130.448 1007.066 128.6C1018.781 126.753 1030.587 125.072 1042.42 123.579C1054.253 122.087 1066.115 120.783 1077.941 119.689C1089.767 118.594 1101.558 117.709 1113.253 117.051C1124.948 116.393 1136.546 115.962 1147.988 115.774C1159.43 115.586 1170.716 115.641 1181.788 115.949C1192.861 116.258 1203.72 116.822 1214.313 117.648C1224.905 118.474 1235.231 119.562 1245.24 120.917C1255.25 122.272 1264.943 123.894 1274.275 125.782C1283.607 127.67 1292.579 129.824 1301.15 132.239C1309.722 134.655 1317.893 137.331 1325.63 140.26C1333.367 143.189 1340.671 146.369 1347.513 149.788C1354.355 153.207 1360.736 156.864 1366.635 160.74C1372.533 164.616 1377.949 168.713 1382.868 173.006C1387.787 177.3 1392.208 181.791 1396.123 186.454C1400.039 191.117 1403.448 195.951 1406.35 200.928C1409.251 205.904 1411.645 211.023 1413.534 216.252C1415.424 221.482 1416.809 226.821 1417.7 232.238C1418.591 237.654 1418.987 243.147 1418.904 248.68C1418.821 254.214 1418.258 259.789 1417.236 265.37C1416.213 270.95 1414.731 276.535 1412.813 282.09C1410.896 287.645 1408.543 293.169 1405.782 298.626C1403.022 304.084 1399.854 309.476 1396.31 314.768C1392.766 320.06 1388.845 325.252 1384.582 330.313Z"/><path d="M1382.421 336.857C1378.026 341.956 1373.29 346.917 1368.249 351.712C1363.209 356.507 1357.863 361.136 1352.251 365.572C1346.639 370.009 1340.761 374.253 1334.655 378.283C1328.549 382.314 1322.215 386.13 1315.692 389.715C1309.17 393.3 1302.458 396.653 1295.596 399.762C1288.734 402.87 1281.721 405.734 1274.595 408.344C1267.469 410.954 1260.229 413.31 1252.911 415.409C1245.594 417.509 1238.198 419.35 1230.759 420.935C1223.319 422.519 1215.836 423.847 1208.34 424.922C1200.844 425.997 1193.336 426.82 1185.844 427.4C1178.353 427.98 1170.879 428.316 1163.448 428.422C1156.017 428.527 1148.63 428.402 1141.311 428.062C1133.992 427.722 1126.74 427.167 1119.578 426.415C1112.416 425.663 1105.344 424.714 1098.38 423.589C1091.416 422.464 1084.561 421.163 1077.831 419.708C1071.101 418.252 1064.496 416.642 1058.031 414.9C1051.566 413.158 1045.24 411.284 1039.067 409.301C1032.894 407.318 1026.872 405.226 1021.014 403.046C1015.156 400.867 1009.46 398.601 1003.936 396.269C998.412 393.938 993.06 391.54 987.887 389.096C982.714 386.652 977.721 384.162 972.914 381.643C968.107 379.124 963.486 376.576 959.058 374.015C954.629 371.453 950.392 368.877 946.353 366.3C942.314 363.723 938.472 361.144 934.832 358.572C931.193 356.001 927.755 353.437 924.525 350.887C921.294 348.337 918.271 345.801 915.459 343.281C912.646 340.762 910.046 338.259 907.661 335.774C905.276 333.288 903.107 330.82 901.159 328.366C899.21 325.913 897.482 323.473 895.978 321.044C894.475 318.615 893.197 316.195 892.147 313.778C891.098 311.361 890.278 308.947 889.692 306.526C889.105 304.106 888.753 301.68 888.637 299.239C888.522 296.797 888.644 294.34 889.008 291.858C889.371 289.375 889.975 286.866 890.824 284.322C891.673 281.777 892.766 279.196 894.105 276.57C895.444 273.943 897.029 271.271 898.863 268.544C900.696 265.817 902.777 263.036 905.105 260.193C907.434 257.35 910.01 254.445 912.832 251.474C915.655 248.502 918.724 245.464 922.036 242.356C925.349 239.248 928.904 236.07 932.699 232.823C936.494 229.576 940.528 226.259 944.794 222.876C949.06 219.492 953.559 216.042 958.282 212.531C963.005 209.019 967.951 205.447 973.112 201.823C978.272 198.199 983.646 194.524 989.221 190.808C994.796 187.092 1000.572 183.337 1006.534 179.557C1012.496 175.776 1018.645 171.971 1024.964 168.158C1031.282 164.345 1037.77 160.525 1044.409 156.717C1051.049 152.91 1057.839 149.114 1064.76 145.352C1071.681 141.591 1078.732 137.863 1085.892 134.193C1093.053 130.522 1100.321 126.908 1107.674 123.375C1115.028 119.842 1122.466 116.389 1129.964 113.041C1137.462 109.693 1145.02 106.45 1152.612 103.336C1160.203 100.221 1167.829 97.235 1175.462 94.4C1183.094 91.565 1190.734 88.881 1198.353 86.369C1205.973 83.858 1213.571 81.519 1221.122 79.371C1228.673 77.224 1236.176 75.268 1243.603 73.521C1251.03 71.773 1258.381 70.234 1265.629 68.917C1272.877 67.6 1280.022 66.505 1287.036 65.642C1294.051 64.779 1300.935 64.148 1307.662 63.757C1314.389 63.365 1320.96 63.212 1327.348 63.301C1333.737 63.39 1339.943 63.721 1345.943 64.292C1351.942 64.863 1357.735 65.676 1363.299 66.723C1368.862 67.771 1374.196 69.054 1379.279 70.564C1384.361 72.074 1389.192 73.811 1393.751 75.762C1398.311 77.714 1402.599 79.879 1406.596 82.243C1410.594 84.607 1414.302 87.169 1417.702 89.911C1421.103 92.652 1424.196 95.574 1426.968 98.653C1429.74 101.733 1432.189 104.97 1434.304 108.342C1436.418 111.714 1438.197 115.221 1439.63 118.837C1441.062 122.453 1442.148 126.179 1442.878 129.988C1443.608 133.797 1443.983 137.689 1443.994 141.638C1444.005 145.587 1443.652 149.593 1442.931 153.629C1442.21 157.664 1441.121 161.73 1439.659 165.801C1438.197 169.871 1436.364 173.946 1434.157 178C1431.95 182.054 1429.37 186.088 1426.418 190.078C1423.466 194.068 1420.141 198.014 1416.448 201.896C1412.754 205.777 1408.692 209.594 1404.266 213.327C1399.84 217.059 1395.051 220.708 1389.906 224.257C1384.761 227.805 1379.26 231.254 1373.415 234.588C1367.569 237.922 1361.378 241.142 1354.855 244.238C1348.332 247.333 1341.477 250.303 1334.305 253.141C1327.133 255.978 1319.644 258.682 1311.857 261.248C1304.071 263.814 1295.985 266.241 1287.623 268.527C1279.261 270.813 1270.622 272.957 1261.729 274.96C1252.836 276.962 1243.691 278.823 1234.319 280.543C1224.947 282.264 1215.348 283.844 1205.553 285.287C1195.758 286.73 1185.767 288.036 1175.611 289.21C1165.455 290.384 1155.135 291.426 1144.687 292.341C1134.238 293.256 1123.661 294.045 1112.992 294.714C1102.324 295.383 1091.564 295.932 1080.754 296.368C1069.944 296.804 1059.083 297.127 1048.214 297.343C1037.345 297.56 1026.467 297.67 1015.626 297.681C1004.785 297.691 993.979 297.602 983.256 297.419C972.532 297.236 961.891 296.959 951.378 296.593C940.865 296.228 930.481 295.773 920.274 295.235C910.066 294.696 900.035 294.073 890.229 293.369C880.422 292.664 870.839 291.879 861.528 291.014C852.217 290.15 843.177 289.206 834.456 288.185C825.734 287.164 817.33 286.065 809.289 284.889C801.247 283.712 793.568 282.459 786.294 281.128C779.021 279.797 772.152 278.389 765.727 276.902C759.303 275.415 753.323 273.851 747.824 272.207C742.324 270.564 737.306 268.841 732.799 267.039C728.293 265.237 724.299 263.356 720.845 261.395C717.391 259.434 714.476 257.394 712.123 255.275C709.77 253.156 707.979 250.958 706.765 248.683C705.551 246.408 704.915 244.057 704.867 241.632C704.819 239.207 705.358 236.708 706.489 234.142C707.621 231.575 709.343 228.94 711.654 226.245C713.965 223.549 716.865 220.792 720.343 217.984C723.821 215.176 727.878 212.316 732.497 209.416C737.115 206.516 742.296 203.576 748.015 200.61C753.735 197.644 759.993 194.653 766.759 191.651C773.526 188.649 780.801 185.638 788.548 182.636C796.295 179.633 804.515 176.639 813.165 173.674C821.816 170.709 830.896 167.773 840.359 164.887C849.823 162.002 859.669 159.168 869.846 156.408C880.023 153.648 890.531 150.962 901.314 148.374C912.097 145.786 923.154 143.296 934.426 140.929C945.699 138.562 957.186 136.318 968.827 134.221C980.468 132.123 992.262 130.173 1004.146 128.393C1016.03 126.613 1028.004 125.004 1040.003 123.587C1052.003 122.17 1064.027 120.946 1076.014 119.935C1088 118.924 1099.948 118.126 1111.795 117.559C1123.642 116.992 1135.387 116.656 1146.97 116.566C1158.554 116.476 1169.974 116.632 1181.175 117.045C1192.375 117.458 1203.355 118.129 1214.06 119.065C1224.766 120.001 1235.196 121.203 1245.301 122.673C1255.406 124.143 1265.186 125.881 1274.595 127.888C1284.005 129.895 1293.044 132.169 1301.673 134.706C1310.302 137.243 1318.521 140.042 1326.295 143.094C1334.07 146.145 1341.401 149.449 1348.26 152.991C1355.119 156.533 1361.507 160.313 1367.401 164.312C1373.296 168.311 1378.698 172.529 1383.593 176.943C1388.487 181.357 1392.875 185.967 1396.747 190.746C1400.619 195.526 1403.976 200.475 1406.816 205.563C1409.657 210.652 1411.98 215.88 1413.791 221.216C1415.603 226.551 1416.902 231.994 1417.7 237.509C1418.498 243.024 1418.794 248.612 1418.605 254.237C1418.416 259.862 1417.742 265.523 1416.603 271.186C1415.465 276.848 1413.862 282.51 1411.82 288.137C1409.779 293.763 1407.298 299.353 1404.409 304.872C1401.519 310.391 1398.22 315.839 1394.544 321.18C1390.868 326.522 1386.815 331.758 1382.421 336.857Z"/><path d="M1380.26 343.401C1375.734 348.538 1370.868 353.531 1365.699 358.352C1360.531 363.173 1355.06 367.821 1349.326 372.271C1343.593 376.721 1337.596 380.973 1331.378 385.005C1325.159 389.037 1318.718 392.849 1312.094 396.423C1305.47 399.997 1298.664 403.334 1291.715 406.42C1284.766 409.506 1277.674 412.342 1270.477 414.918C1263.28 417.495 1255.978 419.812 1248.608 421.867C1241.237 423.922 1233.799 425.715 1226.327 427.245C1218.855 428.776 1211.349 430.045 1203.841 431.057C1196.334 432.069 1188.825 432.825 1181.344 433.334C1173.863 433.843 1166.411 434.105 1159.013 434.132C1151.616 434.16 1144.273 433.954 1137.01 433.53C1129.747 433.106 1122.563 432.465 1115.48 431.625C1108.397 430.784 1101.415 429.745 1094.552 428.529C1087.69 427.312 1080.946 425.918 1074.339 424.368C1067.731 422.819 1061.259 421.114 1054.936 419.277C1048.613 417.44 1042.44 415.471 1036.427 413.393C1030.414 411.315 1024.562 409.129 1018.88 406.856C1013.199 404.584 1007.688 402.225 1002.354 399.803C997.021 397.38 991.866 394.893 986.896 392.361C981.926 389.829 977.14 387.254 972.545 384.651C967.949 382.049 963.543 379.42 959.332 376.78C955.121 374.139 951.103 371.488 947.285 368.838C943.466 366.188 939.845 363.539 936.425 360.901C933.006 358.263 929.788 355.636 926.775 353.025C923.761 350.415 920.953 347.822 918.352 345.249C915.751 342.676 913.357 340.123 911.174 337.591C908.991 335.059 907.019 332.547 905.261 330.053C903.502 327.56 901.958 325.084 900.63 322.621C899.303 320.157 898.192 317.707 897.302 315.263C896.412 312.818 895.742 310.379 895.295 307.937C894.849 305.495 894.626 303.049 894.63 300.59C894.634 298.132 894.864 295.66 895.325 293.164C895.785 290.668 896.475 288.149 897.398 285.594C898.32 283.04 899.474 280.451 900.863 277.817C902.252 275.184 903.875 272.505 905.733 269.773C907.591 267.04 909.685 264.254 912.014 261.405C914.343 258.557 916.908 255.647 919.707 252.67C922.506 249.692 925.54 246.648 928.805 243.532C932.071 240.417 935.569 237.231 939.295 233.974C943.021 230.716 946.976 227.388 951.153 223.991C955.329 220.594 959.729 217.128 964.344 213.598C968.958 210.069 973.788 206.476 978.824 202.829C983.86 199.181 989.101 195.479 994.537 191.734C999.973 187.988 1005.604 184.2 1011.416 180.383C1017.228 176.566 1023.221 172.721 1029.38 168.865C1035.539 165.008 1041.864 161.141 1048.337 157.281C1054.811 153.422 1061.434 149.571 1068.186 145.75C1074.938 141.929 1081.821 138.138 1088.812 134.4C1095.803 130.661 1102.904 126.976 1110.091 123.367C1117.279 119.758 1124.553 116.226 1131.891 112.795C1139.228 109.364 1146.63 106.033 1154.069 102.828C1161.509 99.622 1168.988 96.541 1176.479 93.608C1183.971 90.675 1191.475 87.89 1198.967 85.274C1206.458 82.658 1213.936 80.211 1221.375 77.954C1228.813 75.696 1236.211 73.628 1243.542 71.765C1250.874 69.903 1258.138 68.247 1265.309 66.811C1272.48 65.375 1279.557 64.16 1286.514 63.175C1293.47 62.191 1300.307 61.438 1306.996 60.923C1313.686 60.408 1320.23 60.132 1326.601 60.098C1332.973 60.063 1339.173 60.271 1345.176 60.72C1351.18 61.169 1356.987 61.859 1362.574 62.787C1368.161 63.714 1373.529 64.879 1378.655 66.272C1383.78 67.665 1388.664 69.288 1393.285 71.127C1397.906 72.966 1402.264 75.022 1406.339 77.28C1410.415 79.537 1414.209 81.997 1417.702 84.639C1421.196 87.282 1424.389 90.108 1427.267 93.097C1430.144 96.085 1432.705 99.236 1434.936 102.527C1437.166 105.817 1439.066 109.247 1440.623 112.791C1442.179 116.335 1443.393 119.994 1444.252 123.742C1445.112 127.49 1445.617 131.327 1445.76 135.226C1445.902 139.125 1445.682 143.087 1445.092 147.085C1444.503 151.083 1443.543 155.117 1442.209 159.161C1440.875 163.206 1439.167 167.26 1437.082 171.301C1434.997 175.342 1432.535 179.368 1429.695 183.356C1426.856 187.345 1423.639 191.296 1420.046 195.188C1416.454 199.08 1412.486 202.913 1408.147 206.668C1403.808 210.423 1399.098 214.1 1394.024 217.682C1388.95 221.264 1383.512 224.752 1377.718 228.13C1371.925 231.508 1365.777 234.778 1359.287 237.927C1352.797 241.076 1345.964 244.105 1338.803 247.006C1331.643 249.906 1324.155 252.677 1316.358 255.314C1308.56 257.951 1300.454 260.453 1292.058 262.816C1283.663 265.18 1274.978 267.406 1266.03 269.492C1257.081 271.578 1247.867 273.525 1238.416 275.334C1228.965 277.142 1219.277 278.813 1209.381 280.348C1199.485 281.883 1189.381 283.282 1179.103 284.55C1168.825 285.817 1158.372 286.954 1147.781 287.964C1137.191 288.974 1126.461 289.858 1115.632 290.622C1104.803 291.385 1093.875 292.029 1082.888 292.558C1071.901 293.087 1060.855 293.502 1049.795 293.81C1038.735 294.118 1027.66 294.318 1016.617 294.416C1005.573 294.514 994.56 294.51 983.625 294.411C972.69 294.311 961.834 294.115 951.104 293.828C940.374 293.541 929.77 293.163 919.343 292.697C908.915 292.231 898.663 291.678 888.636 291.04C878.609 290.402 868.806 289.68 859.278 288.876C849.75 288.072 840.495 287.185 831.563 286.217C822.63 285.25 814.019 284.201 805.775 283.071C797.532 281.942 789.656 280.732 782.192 279.441C774.728 278.15 767.676 276.778 761.075 275.326C754.475 273.873 748.328 272.338 742.669 270.723C737.011 269.107 731.842 267.409 727.196 265.629C722.55 263.849 718.426 261.987 714.853 260.044C711.279 258.1 708.256 256.074 705.806 253.968C703.356 251.862 701.479 249.675 700.191 247.41C698.904 245.145 698.206 242.802 698.108 240.384C698.011 237.966 698.513 235.474 699.619 232.913C700.725 230.352 702.435 227.723 704.745 225.032C707.056 222.342 709.967 219.59 713.468 216.788C716.97 213.985 721.062 211.132 725.727 208.239C730.393 205.347 735.632 202.415 741.42 199.46C747.208 196.504 753.545 193.524 760.401 190.536C767.256 187.548 774.631 184.552 782.486 181.568C790.342 178.583 798.678 175.61 807.453 172.668C816.228 169.727 825.441 166.817 835.043 163.962C844.645 161.106 854.637 158.305 864.965 155.581C875.292 152.857 885.956 150.211 896.898 147.667C907.84 145.123 919.06 142.681 930.498 140.366C941.936 138.05 953.591 135.861 965.401 133.823C977.21 131.785 989.174 129.898 1001.227 128.186C1013.279 126.474 1025.421 124.936 1037.586 123.594C1049.752 122.253 1061.94 121.109 1074.087 120.181C1086.234 119.253 1098.339 118.543 1110.337 118.067C1122.336 117.591 1134.229 117.349 1145.953 117.357C1157.677 117.365 1169.233 117.623 1180.561 118.141C1191.89 118.658 1202.99 119.437 1213.808 120.483C1224.626 121.529 1235.161 122.843 1245.361 124.428C1255.562 126.013 1265.429 127.869 1274.916 129.994C1284.402 132.119 1293.509 134.514 1302.196 137.172C1310.882 139.831 1319.149 142.752 1326.961 145.927C1334.773 149.102 1342.131 152.529 1349.007 156.195C1355.883 159.86 1362.277 163.763 1368.168 167.884C1374.059 172.006 1379.447 176.345 1384.318 180.879C1389.188 185.414 1393.542 190.142 1397.371 195.039C1401.2 199.935 1404.504 204.999 1407.283 210.199C1410.062 215.4 1412.315 220.737 1414.048 226.179C1415.782 231.621 1416.995 237.166 1417.7 242.78C1418.405 248.395 1418.601 254.078 1418.307 259.794C1418.012 265.509 1417.226 271.258 1415.971 277.001C1414.716 282.745 1412.993 288.485 1410.827 294.183C1408.661 299.881 1406.054 305.538 1403.035 311.118C1400.016 316.698 1396.585 322.201 1392.778 327.593C1388.97 332.984 1384.785 338.264 1380.26 343.401Z"/><path d="M1378.099 349.945C1373.442 355.12 1368.445 360.145 1363.149 364.992C1357.852 369.838 1352.256 374.507 1346.401 378.97C1340.546 383.434 1334.432 387.693 1328.1 391.727C1321.769 395.76 1315.22 399.567 1308.496 403.131C1301.771 406.695 1294.87 410.015 1287.834 413.078C1280.798 416.142 1273.626 418.95 1266.358 421.493C1259.091 424.036 1251.727 426.314 1244.304 428.325C1236.881 430.336 1229.4 432.079 1221.895 433.556C1214.39 435.032 1206.861 436.242 1199.342 437.192C1191.823 438.141 1184.314 438.83 1176.843 439.268C1169.373 439.706 1161.942 439.893 1154.578 439.843C1147.214 439.793 1139.916 439.506 1132.709 438.998C1125.503 438.491 1118.387 437.763 1111.383 436.834C1104.378 435.906 1097.486 434.776 1090.725 433.468C1083.963 432.16 1077.332 430.672 1070.846 429.029C1064.361 427.385 1058.022 425.586 1051.841 423.654C1045.66 421.722 1039.639 419.658 1033.787 417.486C1027.934 415.313 1022.252 413.032 1016.747 410.666C1011.242 408.3 1005.915 405.85 1000.773 403.336C995.631 400.822 990.673 398.245 985.906 395.626C981.138 393.007 976.56 390.345 972.175 387.659C967.791 384.973 963.6 382.263 959.606 379.545C955.612 376.826 951.815 374.099 948.216 371.376C944.617 368.653 941.217 365.935 938.018 363.23C934.819 360.525 931.821 357.834 929.025 355.164C926.229 352.493 923.635 349.843 921.245 347.217C918.855 344.59 916.668 341.987 914.687 339.408C912.707 336.829 910.931 334.274 909.363 331.74C907.795 329.207 906.434 326.694 905.282 324.197C904.13 321.7 903.188 319.22 902.456 316.747C901.725 314.275 901.205 311.811 900.898 309.347C900.592 306.883 900.499 304.418 900.622 301.942C900.746 299.466 901.085 296.979 901.642 294.471C902.2 291.962 902.975 289.431 903.971 286.867C904.967 284.303 906.183 281.706 907.622 279.065C909.06 276.424 910.72 273.74 912.604 271.001C914.487 268.263 916.593 265.471 918.923 262.618C921.253 259.764 923.806 256.849 926.581 253.866C929.357 250.883 932.356 247.831 935.575 244.709C938.794 241.586 942.234 238.391 945.891 235.124C949.548 231.857 953.423 228.517 957.511 225.106C961.599 221.695 965.899 218.213 970.406 214.666C974.912 211.118 979.625 207.505 984.536 203.834C989.447 200.163 994.557 196.434 999.854 192.659C1005.151 188.884 1010.636 185.063 1016.297 181.21C1021.959 177.357 1027.796 173.472 1033.796 169.571C1039.795 165.671 1045.957 161.756 1052.265 157.845C1058.574 153.934 1065.028 150.028 1071.612 146.148C1078.196 142.267 1084.909 138.413 1091.732 134.607C1098.554 130.801 1105.487 127.044 1112.508 123.36C1119.53 119.675 1126.64 116.064 1133.818 112.549C1140.995 109.034 1148.239 105.616 1155.527 102.32C1162.815 99.023 1170.146 95.848 1177.497 92.816C1184.847 89.785 1192.217 86.898 1199.58 84.178C1206.944 81.458 1214.301 78.904 1221.627 76.536C1228.952 74.168 1236.246 71.987 1243.482 70.01C1250.718 68.033 1257.895 66.259 1264.989 64.705C1272.082 63.15 1279.092 61.814 1285.991 60.709C1292.89 59.603 1299.679 58.727 1306.331 58.09C1312.983 57.452 1319.5 57.052 1325.855 56.895C1332.209 56.737 1338.403 56.821 1344.41 57.148C1350.417 57.474 1356.238 58.043 1361.849 58.85C1367.461 59.658 1372.862 60.703 1378.031 61.98C1383.2 63.256 1388.136 64.764 1392.818 66.491C1397.5 68.218 1401.929 70.165 1406.082 72.316C1410.236 74.468 1414.116 76.824 1417.702 79.368C1421.289 81.912 1424.582 84.643 1427.565 87.54C1430.548 90.438 1433.221 93.502 1435.568 96.711C1437.914 99.919 1439.935 103.272 1441.616 106.744C1443.297 110.217 1444.637 113.809 1445.626 117.496C1446.615 121.183 1447.252 124.964 1447.526 128.814C1447.8 132.663 1447.712 136.581 1447.253 140.541C1446.795 144.501 1445.966 148.503 1444.76 152.521C1443.554 156.54 1441.971 160.575 1440.007 164.602C1438.044 168.629 1435.699 172.648 1432.972 176.635C1430.245 180.622 1427.136 184.578 1423.645 188.48C1420.153 192.383 1416.28 196.233 1412.028 200.01C1407.776 203.787 1403.146 207.492 1398.142 211.108C1393.139 214.723 1387.763 218.25 1382.022 221.672C1376.282 225.095 1370.177 228.413 1363.719 231.617C1357.261 234.82 1350.451 237.907 1343.302 240.871C1336.153 243.834 1328.666 246.672 1320.858 249.38C1313.05 252.088 1304.922 254.664 1296.493 257.106C1288.064 259.547 1279.335 261.854 1270.33 264.024C1261.325 266.194 1252.044 268.227 1242.514 270.124C1232.984 272.021 1223.206 273.782 1213.208 275.408C1203.211 277.035 1192.995 278.527 1182.595 279.889C1172.195 281.251 1161.61 282.482 1150.876 283.587C1140.143 284.692 1129.262 285.671 1118.272 286.529C1107.283 287.388 1096.185 288.125 1085.021 288.748C1073.857 289.371 1062.628 289.878 1051.377 290.277C1040.126 290.676 1028.854 290.965 1017.607 291.151C1006.361 291.337 995.141 291.419 983.994 291.403C972.848 291.387 961.777 291.272 950.829 291.063C939.882 290.854 929.059 290.552 918.411 290.159C907.763 289.766 897.29 289.282 887.043 288.711C876.795 288.14 866.774 287.482 857.028 286.738C847.283 285.994 837.814 285.164 828.67 284.25C819.526 283.335 810.707 282.337 802.262 281.254C793.816 280.171 785.744 279.005 778.09 277.754C770.436 276.503 763.199 275.168 756.424 273.749C749.648 272.33 743.332 270.826 737.515 269.238C731.698 267.65 726.379 265.977 721.593 264.219C716.807 262.461 712.553 260.619 708.86 258.692C705.167 256.766 702.036 254.755 699.489 252.662C696.941 250.569 694.979 248.393 693.618 246.137C692.257 243.882 691.497 241.547 691.35 239.136C691.203 236.725 691.667 234.239 692.748 231.684C693.829 229.129 695.526 226.505 697.836 223.82C700.146 221.135 703.069 218.388 706.594 215.592C710.119 212.795 714.246 209.948 718.958 207.063C723.67 204.178 728.967 201.255 734.824 198.309C740.681 195.364 747.097 192.395 754.042 189.421C760.987 186.446 768.461 183.466 776.424 180.5C784.388 177.534 792.841 174.581 801.741 171.663C810.64 168.745 819.985 165.862 829.726 163.036C839.468 160.21 849.605 157.442 860.083 154.754C870.561 152.067 881.38 149.461 892.482 146.961C903.583 144.46 914.967 142.066 926.57 139.802C938.174 137.538 949.997 135.404 961.975 133.426C973.953 131.447 986.086 129.624 998.307 127.979C1010.528 126.334 1022.838 124.868 1035.17 123.602C1047.501 122.336 1059.853 121.271 1072.16 120.427C1084.467 119.583 1096.729 118.96 1108.88 118.575C1121.03 118.19 1133.07 118.043 1144.935 118.149C1156.801 118.255 1168.491 118.614 1179.948 119.236C1191.404 119.858 1202.626 120.744 1213.556 121.901C1224.486 123.057 1235.126 124.484 1245.422 126.184C1255.718 127.883 1265.672 129.856 1275.236 132.1C1284.8 134.344 1293.974 136.859 1302.718 139.639C1311.463 142.419 1319.777 145.463 1327.626 148.761C1335.476 152.058 1342.861 155.609 1349.754 159.398C1356.646 163.186 1363.047 167.213 1368.934 171.456C1374.821 175.7 1380.195 180.161 1385.042 184.816C1389.889 189.47 1394.209 194.318 1397.995 199.331C1401.781 204.344 1405.032 209.522 1407.75 214.835C1410.467 220.148 1412.65 225.595 1414.305 231.142C1415.961 236.69 1417.088 242.338 1417.7 248.052C1418.312 253.765 1418.408 259.543 1418.008 265.35C1417.607 271.157 1416.71 276.992 1415.339 282.817C1413.968 288.643 1412.124 294.459 1409.834 300.229C1407.544 305.999 1404.809 311.723 1401.661 317.364C1398.512 323.005 1394.951 328.564 1391.012 334.005C1387.072 339.446 1382.755 344.77 1378.099 349.945Z"/></g><path class="trace" fill="none" stroke="#008F84" stroke-width="4.4" d="M1404.032 271.418C1400.949 276.138 1397.515 280.779 1393.753 285.315C1389.99 289.852 1385.899 294.282 1381.503 298.582C1377.107 302.882 1372.407 307.051 1367.427 311.067C1362.448 315.083 1357.189 318.946 1351.677 322.637C1346.164 326.328 1340.399 329.846 1334.407 333.178C1328.415 336.509 1322.196 339.653 1315.777 342.598C1309.359 345.544 1302.74 348.29 1295.948 350.83C1289.156 353.371 1282.191 355.704 1275.079 357.829C1267.967 359.953 1260.708 361.867 1253.327 363.571C1245.947 365.276 1238.446 366.771 1230.849 368.06C1223.252 369.349 1215.56 370.432 1207.796 371.316C1200.033 372.201 1192.198 372.886 1184.317 373.383C1176.436 373.879 1168.508 374.187 1160.557 374.318C1152.606 374.449 1144.631 374.403 1136.656 374.196C1128.681 373.988 1120.706 373.618 1112.752 373.101C1104.799 372.585 1096.867 371.922 1088.979 371.129C1081.091 370.336 1073.247 369.413 1065.469 368.377C1057.69 367.341 1049.977 366.192 1042.35 364.947C1034.723 363.702 1027.182 362.36 1019.749 360.939C1012.316 359.517 1004.991 358.015 997.794 356.448C990.596 354.88 983.528 353.248 976.608 351.563C969.688 349.878 962.916 348.141 956.315 346.364C949.713 344.587 943.281 342.769 937.039 340.92C930.797 339.07 924.745 337.19 918.902 335.285C913.06 333.381 907.428 331.452 902.026 329.504C896.624 327.556 891.452 325.588 886.529 323.604C881.606 321.62 876.933 319.618 872.528 317.601C868.123 315.583 863.986 313.548 860.136 311.495C856.285 309.443 852.721 307.372 849.46 305.279C846.199 303.186 843.242 301.072 840.603 298.931C837.965 296.79 835.645 294.623 833.659 292.424C831.672 290.225 830.019 287.993 828.711 285.723C827.404 283.453 826.441 281.145 825.835 278.792C825.228 276.439 824.977 274.042 825.089 271.593C825.201 269.145 825.676 266.646 826.52 264.092C827.363 261.537 828.575 258.927 830.158 256.257C831.74 253.588 833.693 250.859 836.015 248.068C838.338 245.278 841.029 242.426 844.086 239.513C847.143 236.6 850.564 233.625 854.343 230.591C858.122 227.558 862.259 224.465 866.741 221.319C871.223 218.172 876.051 214.971 881.21 211.724C886.369 208.477 891.86 205.183 897.663 201.854C903.466 198.524 909.581 195.159 915.988 191.77C922.395 188.381 929.092 184.97 936.056 181.551C943.02 178.132 950.249 174.705 957.717 171.289C965.185 167.873 972.89 164.468 980.803 161.092C988.716 157.717 996.836 154.372 1005.13 151.079C1013.424 147.786 1021.892 144.544 1030.498 141.377C1039.105 138.21 1047.85 135.117 1056.697 132.121C1065.545 129.126 1074.493 126.228 1083.506 123.45C1092.519 120.673 1101.595 118.016 1110.696 115.503C1119.797 112.99 1128.923 110.62 1138.034 108.415C1147.146 106.211 1156.243 104.171 1165.286 102.316C1174.33 100.461 1183.32 98.792 1192.218 97.325C1201.116 95.858 1209.923 94.594 1218.6 93.548C1227.278 92.502 1235.826 91.673 1244.209 91.075C1252.593 90.477 1260.811 90.108 1268.831 89.978C1276.851 89.848 1284.673 89.956 1292.264 90.308C1299.855 90.659 1307.215 91.253 1314.317 92.091C1321.418 92.929 1328.26 94.011 1334.817 95.333C1341.373 96.655 1347.644 98.218 1353.606 100.014C1359.569 101.809 1365.222 103.837 1370.547 106.087C1375.871 108.337 1380.867 110.809 1385.517 113.487C1390.167 116.164 1394.472 119.048 1398.417 122.12C1402.363 125.192 1405.949 128.451 1409.166 131.876C1412.383 135.301 1415.23 138.892 1417.701 142.624C1420.172 146.357 1422.267 150.23 1423.981 154.219C1425.696 158.207 1427.029 162.311 1427.982 166.501C1428.935 170.691 1429.506 174.967 1429.698 179.301C1429.889 183.635 1429.702 188.027 1429.139 192.447C1428.576 196.866 1427.639 201.314 1426.333 205.76C1425.027 210.207 1423.353 214.652 1421.32 219.067C1419.287 223.483 1416.895 227.869 1414.156 232.198C1411.416 236.527 1408.328 240.799 1404.905 244.99C1401.482 249.181 1397.724 253.29 1393.645 257.294C1389.567 261.299 1385.168 265.199 1380.464 268.974C1375.76 272.75 1370.751 276.401 1365.455 279.911C1360.159 283.42 1354.576 286.789 1348.723 290.002C1342.871 293.216 1336.749 296.274 1330.378 299.167C1324.006 302.06 1317.385 304.788 1310.535 307.344C1303.685 309.899 1296.605 312.283 1289.317 314.491C1282.03 316.699 1274.534 318.732 1266.853 320.588C1259.171 322.444 1251.304 324.125 1243.275 325.632C1235.245 327.139 1227.053 328.473 1218.722 329.639C1210.392 330.805 1201.923 331.803 1193.34 332.64C1184.757 333.478 1176.061 334.155 1167.277 334.681C1158.493 335.207 1149.622 335.582 1140.689 335.816C1131.757 336.051 1122.764 336.146 1113.738 336.112C1104.712 336.078 1095.653 335.916 1086.59 335.638C1077.527 335.36 1068.46 334.965 1059.418 334.467C1050.377 333.969 1041.36 333.368 1032.4 332.674C1023.44 331.98 1014.536 331.195 1005.719 330.329C996.902 329.463 988.173 328.516 979.562 327.499C970.952 326.482 962.461 325.394 954.121 324.244C945.781 323.094 937.592 321.882 929.588 320.615C921.583 319.348 913.763 318.027 906.159 316.656C898.554 315.285 891.166 313.864 884.027 312.397C876.887 310.931 869.996 309.419 863.385 307.862C856.774 306.306 850.443 304.706 844.421 303.062C838.4 301.418 832.689 299.731 827.317 297.999C821.945 296.267 816.912 294.49 812.246 292.667C807.579 290.844 803.278 288.974 799.368 287.054C795.458 285.134 791.939 283.165 788.832 281.142C785.726 279.119 783.033 277.043 780.771 274.911C778.509 272.778 776.679 270.589 775.296 268.34C773.913 266.091 772.977 263.782 772.5 261.411C772.023 259.04 772.004 256.606 772.452 254.109C772.899 251.613 773.812 249.052 775.194 246.428C776.576 243.804 778.427 241.117 780.744 238.369C783.061 235.621 785.845 232.811 789.089 229.944C792.333 227.078 796.037 224.154 800.189 221.18C804.342 218.206 808.942 215.181 813.974 212.115C819.006 209.049 824.47 205.941 830.343 202.803C836.217 199.665 842.5 196.497 849.167 193.312C855.834 190.128 862.885 186.928 870.289 183.727C877.693 180.527 885.45 177.327 893.524 174.145C901.599 170.963 909.991 167.8 918.663 164.675C927.335 161.551 936.286 158.465 945.475 155.44C954.663 152.414 964.088 149.45 973.706 146.568C983.324 143.686 993.134 140.888 1003.089 138.196C1013.044 135.505 1023.144 132.92 1033.341 130.464C1043.538 128.009 1053.831 125.684 1064.171 123.511C1074.512 121.338 1084.898 119.318 1095.282 117.473C1105.665 115.627 1116.045 113.956 1126.372 112.479C1136.7 111.002 1146.974 109.72 1157.146 108.649C1167.318 107.579 1177.388 106.721 1187.31 106.089C1197.231 105.458 1207.004 105.054 1216.582 104.889C1226.161 104.724 1235.546 104.798 1244.694 105.118C1253.843 105.439 1262.756 106.007 1271.393 106.827C1280.031 107.646 1288.393 108.717 1296.446 110.04C1304.498 111.363 1312.24 112.937 1319.641 114.759C1327.041 116.581 1334.101 118.65 1340.792 120.959C1347.483 123.268 1353.805 125.816 1359.737 128.591C1365.67 131.365 1371.211 134.367 1376.345 137.579C1381.479 140.79 1386.204 144.212 1390.508 147.824C1394.813 151.436 1398.696 155.238 1402.15 159.206C1405.605 163.174 1408.63 167.308 1411.222 171.583C1413.814 175.857 1415.973 180.271 1417.701 184.795C1419.428 189.32 1420.724 193.956 1421.592 198.671C1422.46 203.387 1422.902 208.183 1422.925 213.027C1422.948 217.871 1422.553 222.764 1421.752 227.673C1420.951 232.581 1419.745 237.505 1418.148 242.414C1416.551 247.322 1414.564 252.214 1412.204 257.058C1409.845 261.902 1407.114 266.699 1404.032 271.418Z"/></svg>
+          <figcaption>
+            <span>A closed curve on a M&ouml;bius strip. It takes two turns.</span>
+            <span class="eq"><var>P</var>(<var>t</var> + 2&pi;, <var>u</var>) = <var>P</var>(<var>t</var>, &minus;<var>u</var>)</span>
+          </figcaption>
+        </figure>
+        <div class="hero-text">
+          <p class="lead">Independent mathematical research. Open proofs and reproducible computations, with selected results formalized in Lean.</p>
+          <p class="sub">Each paper identifies which results have written proofs, which rely on computation, and which have been checked in Lean&nbsp;4.</p>
+          <ul class="contact" aria-label="Contact and profiles">
+            <li><span class="k">GitHub</span><a rel="me" href="https://github.com/zero-sorry">github.com/zero-sorry</a></li>
+            <li><span class="k">X</span><a rel="me" href="https://x.com/zerosorryorg">@zerosorryorg</a></li>
+            <li><span class="k">Email</span><a href="mailto:zerosorry@proton.me">zerosorry@proton.me</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
 
-    <main>
-      <div class="section-title">Verified Public Releases (1)</div>
-      <article class="paper-card" id="three-switches">
-        <div class="paper-meta">
-          <span class="badge badge-lean">LEAN 4 · 0 SORRY + DUAL VERIFIED</span>
-          <span class="date">2026-12-17 &middot; v1.0</span>
-        </div>
-        <h2><a href="https://github.com/zero-sorry/three-switches">Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers: A Three-Regime Width Trichotomy, Constant-Budget Slope Law, and Eventual Stabilization</a></h2>
-        <p class="authors">David Robinson &middot; <a href="https://orcid.org/0009-0007-5405-8960">ORCID 0009-0007-5405-8960</a></p>
-        <p class="summary">Maps how many essential rules (clauses) can exist in a minimally unsatisfiable Boolean formula mixing binary clauses with at most t wider clauses of width k &gt;= 3. Proves a three-regime width trichotomy around the 2n binary ceiling (with critical single-clause breakthrough width k* = 10), shows that any fixed wide-clause budget keeps the asymptotic slope at 2 and freezes the additive excess to a constant for large n, and establishes quadratic lower staircases and dense interpolation.</p>
-        <div class="honesty-box">
-          <strong>Verification Boundary:</strong> Core theorems machine-checked in Lean 4 (standard axioms only, 0 sorry, leanchecker replayed); finite reductions dual-verified in C++17 &amp; Python; asymptotic/analytic sections explicitly separated in Table 8.1.
-        </div>
-        <div class="metrics"><span class="metric">Lean 4: 514 decls, 0 sorry, standard axioms</span><span class="metric">Dual C++17/Python: 37,137 graphs, k* = 10</span><span class="metric">Written analytic: slope 2 &amp; stabilization</span></div>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/zero-sorry/three-switches">GitHub Repository</a>
-          <a class="btn btn-secondary" href="https://github.com/zero-sorry/three-switches/blob/main/PAPER.md">Read Paper</a>
-          
-          <a class="btn btn-secondary" href="https://github.com/zero-sorry/three-switches/blob/main/SHA256SUMS">SHA256SUMS</a>
-          <a class="btn btn-secondary" href="https://github.com/zero-sorry/three-switches/issues/new">Report an error or reproduction problem</a>
-        </div>
-        <details class="cite-box">
-          <summary>BibTeX &amp; Reproduction Command</summary>
-          <p class="repro-cmd"><code>bash verify/run_all.sh &amp;&amp; (cd lean &amp;&amp; lake exe cache get &amp;&amp; bash scripts/gate.sh)</code></p>
-          <pre><code>@misc{robinson2026_three_switches,
+    <section class="sec" id="releases" aria-labelledby="releases-title">
+      <div class="wrap"><div class="sec-grid">
+        <header class="sec-head">
+          <p class="sec-no">01</p>
+          <h2 id="releases-title">Research Releases</h2>
+          <p class="sec-note">1 release. Each pairs a manuscript with the proofs, code and pinned checksums needed to check it.</p>
+        </header>
+        <div class="sec-body">
+          <article class="release" id="three-switches" aria-labelledby="three-switches-title">
+            <p class="release-meta">
+              <span class="tier badge-lean">LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span>
+              <span class="stamp"><time datetime="2026-12-17">2026-12-17</time> &middot; v1.0</span>
+            </p>
+            <h3 class="release-title" id="three-switches-title"><a href="https://github.com/zero-sorry/three-switches">Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers: A Three-Regime Width Trichotomy, Constant-Budget Slope Law, and Eventual Stabilization</a></h3>
+            <p class="byline">David Robinson &middot; <a href="https://orcid.org/0009-0007-5405-8960">ORCID 0009-0007-5405-8960</a></p>
+            <p class="summary">Maps how many essential rules (clauses) can exist in a minimally unsatisfiable Boolean formula mixing binary clauses with at most t wider clauses of width k &gt;= 3. Proves a three-regime width trichotomy around the 2n binary ceiling (with critical single-clause breakthrough width k* = 10), shows that any fixed wide-clause budget keeps the asymptotic slope at 2 and freezes the additive excess to a constant for large n, and establishes quadratic lower staircases and dense interpolation.</p>
+            <ul class="metrics" aria-label="Key figures"><li>Lean 4: 514 decls, 0 sorry, standard axioms</li><li>Dual C++17/Python: 37,137 graphs, k* = 10</li><li>Written analytic: slope 2 &amp; stabilization</li></ul>
+            <div class="boundary boundary-lean" role="note">
+              <p><span class="k">Verification boundary</span></p>
+              <p class="boundary-tier">Lean 4 (0 sorry) + Dual C++17/Python + Written Proofs</p>
+              <p class="boundary-note">Core theorems machine-checked in Lean 4 (standard axioms only, 0 sorry, leanchecker replayed); finite reductions dual-verified in C++17 &amp; Python; asymptotic/analytic sections explicitly separated in Table 8.1.</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/zero-sorry/three-switches">Repository</a>
+              <a class="btn" href="https://github.com/zero-sorry/three-switches/blob/main/PAPER.md">Read Paper</a>
+              <a class="btn btn-mono" href="https://github.com/zero-sorry/three-switches/blob/main/SHA256SUMS">SHA256SUMS</a>
+              <a class="btn btn-report" href="https://github.com/zero-sorry/three-switches/issues/new">Report Error / Reproduction Issue</a>
+            </div>
+            <details class="drawer">
+              <summary>Reproduce &amp; Cite</summary>
+              <div class="drawer-body">
+                <div class="plate">
+                  <div class="plate-head">
+                    <span class="k">Reproduction command</span>
+                    <button class="copy" type="button" data-copy="three-switches-repro" aria-live="polite" hidden>Copy</button>
+                  </div>
+                  <pre class="cmd"><code id="three-switches-repro">bash verify/run_all.sh &amp;&amp; (cd lean &amp;&amp; lake exe cache get &amp;&amp; bash scripts/gate.sh)</code></pre>
+                </div>
+                <p class="plate-note">Run it in a clone of the repository. Compare the files against <code>SHA256SUMS</code> to confirm the version.</p>
+                <div class="plate">
+                  <div class="plate-head">
+                    <span class="k">BibTeX</span>
+                    <button class="copy" type="button" data-copy="three-switches-bib" aria-live="polite" hidden>Copy</button>
+                  </div>
+                  <pre><code id="three-switches-bib">@misc{robinson2026_three_switches,
   author       = {David Robinson},
   title        = {Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers: A Three-Regime Width Trichotomy, Constant-Budget Slope Law, and Eventual Stabilization},
   year         = {2026},
   note         = {Version 1.0, Zero-Sorry Research; ORCID: 0009-0007-5405-8960},
   howpublished = {\url{https://github.com/zero-sorry/three-switches}}
 }</code></pre>
-        </details>
-      </article>
-    </main>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div></div>
+    </section>
 
-    <footer>
-      <div>&copy; 2026 David Robinson &middot; Zero-Sorry Research</div>
-      <div>Manuscripts: CC BY 4.0 &middot; Formalizations &amp; Code: MIT</div>
-    </footer>
-  </div>
+    <section class="sec" id="verification" aria-labelledby="verification-title">
+      <div class="wrap"><div class="sec-grid">
+        <header class="sec-head">
+          <p class="sec-no">02</p>
+          <h2 id="verification-title">Verification Taxonomy</h2>
+          <p class="sec-note">Every theorem is classified by how it was checked. The label says what was verified and what was not.</p>
+        </header>
+        <div class="sec-body">
+          <ol class="tiers">
+            <li>
+              <p class="tier-no">TIER I</p>
+              <h3>Machine-Checked</h3>
+              <p class="tier-badge"><span class="tier badge-lean">LEAN 4 &middot; 0 SORRY</span></p>
+              <p class="tier-body">Statement and proof are checked by the Lean&nbsp;4 kernel, using standard axioms only and no <code>sorry</code>, then replayed with <code>leanchecker</code>.</p>
+              <p class="tier-scope"><span class="k">Covers</span>The formal statement, exactly as written in Lean.</p>
+            </li>
+            <li>
+              <p class="tier-no">TIER II</p>
+              <h3>Dual-Verified Computation</h3>
+              <p class="tier-badge"><span class="tier ">DUAL VERIFIED</span></p>
+              <p class="tier-body">A finite computation carried out by two independent implementations, for example in C++17 and Python, whose results must agree.</p>
+              <p class="tier-scope"><span class="k">Covers</span>The cases enumerated, within the stated range.</p>
+            </li>
+            <li>
+              <p class="tier-no">TIER III</p>
+              <h3>Exact Symbolic Rational Arithmetic</h3>
+              <p class="tier-badge"><span class="tier ">EXACT SYMBOLIC Q</span></p>
+              <p class="tier-body">A computation in exact arithmetic over the rationals, with no floating-point approximation.</p>
+              <p class="tier-scope"><span class="k">Covers</span>The stated computation. It is not a Lean proof unless the paper says so.</p>
+            </li>
+            <li>
+              <p class="tier-no">TIER IV</p>
+              <h3>Written Analytic</h3>
+              <p class="tier-badge"><span class="tier ">WRITTEN PROOF</span></p>
+              <p class="tier-body">A conventional mathematical proof, written out in full for the reader.</p>
+              <p class="tier-scope"><span class="k">Covers</span>An argument checked by reading, not by machine.</p>
+            </li>
+          </ol>
+          <p class="sec-foot">Conditional steps and open problems are labeled as such, next to what is proved. Each paper lists its assumptions, dependencies and open questions alongside the results.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec" id="attribution" aria-labelledby="attribution-title">
+      <div class="wrap"><div class="sec-grid">
+        <header class="sec-head">
+          <p class="sec-no">03</p>
+          <h2 id="attribution-title">Attribution</h2>
+          <p class="sec-note">Credit, sources and methods are stated in each manuscript.</p>
+        </header>
+        <div class="sec-body">
+          <dl class="ledger">
+            <div><dt class="k">Prior work</dt><dd>Each manuscript credits prior work and identifies unrefereed sources.</dd></div>
+            <div><dt class="k">AI disclosure</dt><dd>Each manuscript describes how AI was used.</dd></div>
+            <div><dt class="k">Citation</dt><dd>Each repository includes a <code>CITATION.cff</code> file. A BibTeX entry accompanies every release on this page.</dd></div>
+            <div><dt class="k">Licenses</dt><dd>Manuscripts are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Lean&nbsp;4 formalizations and verification code are released under the MIT License.</dd></div>
+          </dl>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="sec band" id="reports" aria-labelledby="reports-title">
+      <div class="wrap"><div class="sec-grid">
+        <header class="sec-head">
+          <p class="sec-no">04</p>
+          <h2 id="reports-title">Error Reports &amp; Independent Reproduction</h2>
+          <p class="sec-note">Corrections and independent checks are part of the record.</p>
+        </header>
+        <div class="sec-body">
+          <p class="band-lead">To report a counterexample, related work, or a reproduction problem, open an issue in the paper's repository.</p>
+          <div class="band-cols">
+            <div>
+              <h3>Report an error</h3>
+              <ol class="steps">
+                <li><span>State the version of the paper.</span></li>
+                <li><span>Quote the relevant claim.</span></li>
+                <li><span>Include a small example or the command you ran.</span></li>
+              </ol>
+              <ul class="band-links">
+                  <li><a href="https://github.com/zero-sorry/three-switches/issues/new">Open an issue: Mixed-Width Minimally Unsatisfiable Formulas (Three Switches)</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Reproduce independently</h3>
+              <ol class="steps">
+                <li><span>Clone the paper's repository.</span></li>
+                <li><span>Run the reproduction command listed with the release.</span></li>
+                <li><span>Compare the files against <code>SHA256SUMS</code> to confirm the version.</span></li>
+              </ol>
+            </div>
+          </div>
+          <p class="band-mail">Correspondence: <a href="mailto:zerosorry@proton.me">zerosorry@proton.me</a></p>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><defs><clipPath id="zs-mark-foot"><path d="M-25 -25H25V25H-25V5H0V-5H-25Z"/></clipPath></defs><rect width="100" height="100" fill="#1B335A"/><path fill="#FAFBFF" d="M20 32V20H80V24.242640687L30.242640687 74H74V68H80V80H20V75.757359313L69.757359313 26H26V32Z"/><g transform="translate(50 50) rotate(-45)" fill="none"><path stroke="#1B335A" stroke-width="9" d="M10.5 -14A17.5 17.5 0 0 1 10.5 14"/><circle r="17.5" stroke="#40F2D2" stroke-width="5" clip-path="url(#zs-mark-foot)"/></g></svg>
+        <p><span class="foot-name">zero-sorry</span><br>&copy; 2026 Zero-Sorry Research</p>
+      </div>
+      <div class="foot-main">
+        <p>Manuscripts: CC BY 4.0 &middot; Formalizations &amp; Code: MIT</p>
+        <ul class="foot-links">
+          <li><a href="https://github.com/zero-sorry">GitHub</a></li>
+          <li><a href="https://x.com/zerosorryorg">X</a></li>
+          <li><a href="mailto:zerosorry@proton.me">Email</a></li>
+        </ul>
+        <details class="colophon">
+          <summary>Colophon</summary>
+          <div class="colophon-body">
+            <p>The engraving is a projected M&ouml;bius strip, drawn from one formula with angles in radians:</p>
+            <pre>a = t/2 + 7&pi;/16
+d = 1 + (124/305) u cos(a)
+x = 305 d cos(t)
+y = 124 d sin(t) + 107 u sin(a) + 20 sin(2t + 0.6)
+P(t, u) = (1114 + x &minus; 0.56 y, 237 + y &minus; 0.01 x)</pre>
+            <p>The rulings are the curves u = 0, 1/16, &hellip;, 1. Because P(t + 2&pi;, u) = P(t, &minus;u), the centre line closes after one turn, and the highlighted curve at u = 1/4 returns to its start only after two.</p>
+            <p>This page is a single static file set in the reader's own system fonts. It loads no external resources and sets no cookies or trackers. A changed theme is remembered only in this browser.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </footer>
+  <script>
+(function () {
+  "use strict";
+  var root = document.documentElement, KEY = "zs-theme";
+  function applyTheme(night) {
+    if (night) { root.setAttribute("data-theme", "night"); } else { root.removeAttribute("data-theme"); }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute("content", night ? "#0E1B33" : "#FAFBFF"); }
+    var buttons = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < buttons.length; i++) {
+      var on = (buttons[i].getAttribute("data-theme-set") === "night") === night;
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  var themeBox = document.querySelector(".theme");
+  if (themeBox) {
+    themeBox.hidden = false;
+    applyTheme(root.getAttribute("data-theme") === "night");
+    themeBox.addEventListener("click", function (event) {
+      var button = event.target.closest ? event.target.closest("[data-theme-set]") : null;
+      if (!button) { return; }
+      var night = button.getAttribute("data-theme-set") === "night";
+      applyTheme(night);
+      try {
+        if (night) { localStorage.setItem(KEY, "night"); } else { localStorage.removeItem(KEY); }
+      } catch (err) {}
+    });
+  }
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-100rem";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  function wireCopy(button) {
+    var source = document.getElementById(button.getAttribute("data-copy"));
+    if (!source) { return; }
+    var idle = button.textContent, timer = 0;
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      copyText(source.textContent, function (ok) {
+        if (!ok && window.getSelection && document.createRange) {
+          var range = document.createRange();
+          range.selectNodeContents(source);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        button.textContent = ok ? "Copied" : "Selected";
+        button.classList.toggle("is-copied", ok);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          button.textContent = idle;
+          button.classList.remove("is-copied");
+        }, 1800);
+      });
+    });
+  }
+  var copyButtons = document.querySelectorAll("[data-copy]");
+  for (var j = 0; j < copyButtons.length; j++) { wireCopy(copyButtons[j]); }
+  window.addEventListener("beforeprint", function () {
+    var closed = document.querySelectorAll("details.drawer:not([open])");
+    for (var k = 0; k < closed.length; k++) {
+      closed[k].setAttribute("open", "");
+      closed[k].setAttribute("data-print-open", "");
+    }
+  });
+  window.addEventListener("afterprint", function () {
+    var opened = document.querySelectorAll("details[data-print-open]");
+    for (var k = 0; k < opened.length; k++) {
+      opened[k].removeAttribute("open");
+      opened[k].removeAttribute("data-print-open");
+    }
+  });
+})();
+</script>
 </body>
 </html>
