@@ -373,18 +373,73 @@ var { font-family: var(--serif); font-style: italic; }
         <header class="sec-head">
           <p class="sec-no">01</p>
           <h2 id="releases-title">Research Releases</h2>
-          <p class="sec-note">1 release. Each pairs a manuscript with the proofs, code and pinned checksums needed to check it.</p>
+          <p class="sec-note">2 releases. Each pairs a manuscript with the proofs, code and pinned checksums needed to check it.</p>
         </header>
         <div class="sec-body">
+          <ol class="toc" aria-label="Releases on this page">
+            <li><a href="#directed-grone-merris"><span class="toc-title">Convex-Hull Dual Frame for Laplacian Eigenvalue Sums</span><span class="toc-meta">2026-12-18 &middot; LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span></a></li>
+            <li><a href="#three-switches"><span class="toc-title">Mixed-Width Minimally Unsatisfiable Formulas (Three Switches)</span><span class="toc-meta">2026-12-18 &middot; LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span></a></li>
+          </ol>
+          <article class="release" id="directed-grone-merris" aria-labelledby="directed-grone-merris-title">
+            <p class="release-meta">
+              <span class="tier badge-lean">LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span>
+              <span class="stamp"><time datetime="2026-12-18">2026-12-18</time> &middot; v2.3</span>
+            </p>
+            <h3 class="release-title" id="directed-grone-merris-title"><a href="https://github.com/zero-sorry/directed-grone-merris">A Convex-Hull Dual Frame for Laplacian Eigenvalue Sums: Short Proofs of Grone-Merris-Bai, Brouwer&#x27;s Inequality, and Directed Extensions</a></h3>
+            <p class="byline">David Robinson &middot; <a href="https://orcid.org/0009-0007-5405-8960">ORCID 0009-0007-5405-8960</a></p>
+            <p class="summary">An elementary convex-hull dual frame yields a one-line proof of Grone-Merris-Bai, a three-line proof of Brouwer&#x27;s Laplacian inequality without split graphs, and weighted, signed, and directed extensions for every order n and every k. Ships with a 2-3 page self-contained specialist note, Part II supplement, exact C++17/Python suite, and a 10-module 0-sorry Lean 4 core (stable v4.37.0, 3-kernel replayed).</p>
+            <ul class="metrics" aria-label="Key figures"><li>1-line Grone-Merris-Bai &amp; 3-line Brouwer via convex-hull dual frame (21p paper.pdf + 4p SPECIALIST_NOTE.pdf)</li><li>Lean 4 (v4.37.0): 10 modules, 196 thms (277 decls), 0 sorry, 3 kernels (int_629be130938d9fac)</li><li>Exact C++17/Python: Part I Sturm checks + Part II 332.5B monomials (n=6)</li></ul>
+            <div class="boundary boundary-lean" role="note">
+              <p><span class="k">Verification boundary</span></p>
+              <p class="boundary-tier">Lean 4 (0 sorry) + Dual C++17/Python + Written Proofs</p>
+              <p class="boundary-note">Core theorems machine-checked in Lean 4 (standard axioms only, 0 sorry, leanchecker replayed); finite reductions dual-verified in C++17 &amp; Python; asymptotic/analytic sections explicitly separated in Table 8.1.</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/zero-sorry/directed-grone-merris">Repository</a>
+              <a class="btn" href="https://github.com/zero-sorry/directed-grone-merris/blob/main/PAPER.md">Read Paper</a>
+              <a class="btn" href="https://github.com/zero-sorry/directed-grone-merris/blob/main/paper.pdf">Paper PDF</a>
+              <a class="btn" href="https://github.com/zero-sorry/directed-grone-merris/blob/main/SPECIALIST_NOTE.pdf">Specialist Note PDF</a>
+              <a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25376963">DOI 10.5281/zenodo.25376963</a>
+              <a class="btn btn-mono" href="https://github.com/zero-sorry/directed-grone-merris/blob/main/SHA256SUMS">SHA256SUMS</a>
+              <a class="btn btn-report" href="https://github.com/zero-sorry/directed-grone-merris/issues/new">Report Error / Reproduction Issue</a>
+            </div>
+            <details class="drawer">
+              <summary>Reproduce &amp; Cite</summary>
+              <div class="drawer-body">
+                <div class="plate">
+                  <div class="plate-head">
+                    <span class="k">Reproduction command</span>
+                    <button class="copy" type="button" data-copy="directed-grone-merris-repro" aria-live="polite" hidden>Copy</button>
+                  </div>
+                  <pre class="cmd"><code id="directed-grone-merris-repro">bash verify/run_all.sh &amp;&amp; (cd lean &amp;&amp; lake exe cache get &amp;&amp; bash scripts/gate.sh)</code></pre>
+                </div>
+                <p class="plate-note">Run it in a clone of the repository. Compare the files against <code>SHA256SUMS</code> to confirm the version.</p>
+                <div class="plate">
+                  <div class="plate-head">
+                    <span class="k">BibTeX</span>
+                    <button class="copy" type="button" data-copy="directed-grone-merris-bib" aria-live="polite" hidden>Copy</button>
+                  </div>
+                  <pre><code id="directed-grone-merris-bib">@misc{robinson2026_directed_grone_merris,
+  author       = {David Robinson},
+  title        = {A Convex-Hull Dual Frame for Laplacian Eigenvalue Sums: Short Proofs of Grone-Merris-Bai, Brouwer&#x27;s Inequality, and Directed Extensions},
+  year         = {2026},
+  doi          = {10.5281/zenodo.25376963},
+  note         = {Version 2.3, Zero-Sorry Research; ORCID: 0009-0007-5405-8960},
+  howpublished = {\url{https://github.com/zero-sorry/directed-grone-merris}}
+}</code></pre>
+                </div>
+              </div>
+            </details>
+          </article>
           <article class="release" id="three-switches" aria-labelledby="three-switches-title">
             <p class="release-meta">
               <span class="tier badge-lean">LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span>
-              <span class="stamp"><time datetime="2026-12-17">2026-12-17</time> &middot; v1.0</span>
+              <span class="stamp"><time datetime="2026-12-18">2026-12-18</time> &middot; v1.2</span>
             </p>
-            <h3 class="release-title" id="three-switches-title"><a href="https://github.com/zero-sorry/three-switches">Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers: A Three-Regime Width Trichotomy, Constant-Budget Slope Law, and Eventual Stabilization</a></h3>
+            <h3 class="release-title" id="three-switches-title"><a href="https://github.com/zero-sorry/three-switches">Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers</a></h3>
             <p class="byline">David Robinson &middot; <a href="https://orcid.org/0009-0007-5405-8960">ORCID 0009-0007-5405-8960</a></p>
-            <p class="summary">Maps how many essential rules (clauses) can exist in a minimally unsatisfiable Boolean formula mixing binary clauses with at most t wider clauses of width k &gt;= 3. Proves a three-regime width trichotomy around the 2n binary ceiling (with critical single-clause breakthrough width k* = 10), shows that any fixed wide-clause budget keeps the asymptotic slope at 2 and freezes the additive excess to a constant for large n, and establishes quadratic lower staircases and dense interpolation.</p>
-            <ul class="metrics" aria-label="Key figures"><li>Lean 4: 514 decls, 0 sorry, standard axioms</li><li>Dual C++17/Python: 37,137 graphs, k* = 10</li><li>Written analytic: slope 2 &amp; stabilization</li></ul>
+            <p class="summary">Determines when a minimally unsatisfiable CNF formula mixing binary clauses with at most t wide clauses of width k &gt;= 3 can exceed the 2n binary ceiling (critical single-clause width k* = 10), proves that any fixed budget preserves slope 2 with eventually constant excess, and establishes quadratic lower staircases and dense-budget interpolation.</p>
+            <ul class="metrics" aria-label="Key figures"><li>Lean 4 v4.37.0: 510 decls, 0 sorry, standard axioms</li><li>Dual C++17/Python (37,137 graphs) + SAT (106/108 UNSAT)</li><li>arXiv-ready paper.tex (&lt;=1,920c abstract, wrapped Table 8.1)</li></ul>
             <div class="boundary boundary-lean" role="note">
               <p><span class="k">Verification boundary</span></p>
               <p class="boundary-tier">Lean 4 (0 sorry) + Dual C++17/Python + Written Proofs</p>
@@ -393,6 +448,8 @@ var { font-family: var(--serif); font-style: italic; }
             <div class="actions">
               <a class="btn btn-primary" href="https://github.com/zero-sorry/three-switches">Repository</a>
               <a class="btn" href="https://github.com/zero-sorry/three-switches/blob/main/PAPER.md">Read Paper</a>
+              <a class="btn" href="https://github.com/zero-sorry/three-switches/blob/main/paper.pdf">Paper PDF</a>
+              <a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25362834">DOI 10.5281/zenodo.25362834</a>
               <a class="btn btn-mono" href="https://github.com/zero-sorry/three-switches/blob/main/SHA256SUMS">SHA256SUMS</a>
               <a class="btn btn-report" href="https://github.com/zero-sorry/three-switches/issues/new">Report Error / Reproduction Issue</a>
             </div>
@@ -414,9 +471,10 @@ var { font-family: var(--serif); font-style: italic; }
                   </div>
                   <pre><code id="three-switches-bib">@misc{robinson2026_three_switches,
   author       = {David Robinson},
-  title        = {Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers: A Three-Regime Width Trichotomy, Constant-Budget Slope Law, and Eventual Stabilization},
+  title        = {Mixed-Width Minimally Unsatisfiable Formulas and Irredundant Subcube Covers},
   year         = {2026},
-  note         = {Version 1.0, Zero-Sorry Research; ORCID: 0009-0007-5405-8960},
+  doi          = {10.5281/zenodo.25362834},
+  note         = {Version 1.2, Zero-Sorry Research; ORCID: 0009-0007-5405-8960},
   howpublished = {\url{https://github.com/zero-sorry/three-switches}}
 }</code></pre>
                 </div>
@@ -506,6 +564,7 @@ var { font-family: var(--serif); font-style: italic; }
                 <li><span>Include a small example or the command you ran.</span></li>
               </ol>
               <ul class="band-links">
+                  <li><a href="https://github.com/zero-sorry/directed-grone-merris/issues/new">Open an issue: Convex-Hull Dual Frame for Laplacian Eigenvalue Sums</a></li>
                   <li><a href="https://github.com/zero-sorry/three-switches/issues/new">Open an issue: Mixed-Width Minimally Unsatisfiable Formulas (Three Switches)</a></li>
               </ul>
             </div>
