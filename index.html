@@ -373,13 +373,62 @@ var { font-family: var(--serif); font-style: italic; }
         <header class="sec-head">
           <p class="sec-no">01</p>
           <h2 id="releases-title">Research Releases</h2>
-          <p class="sec-note">2 releases. Each pairs a manuscript with the proofs, code and pinned checksums needed to check it.</p>
+          <p class="sec-note">3 releases. Each pairs a manuscript with the proofs, code and pinned checksums needed to check it.</p>
         </header>
         <div class="sec-body">
           <ol class="toc" aria-label="Releases on this page">
+            <li><a href="#one-clock"><span class="toc-title">One clock instead of many</span><span class="toc-meta">2026-12-30 &middot; LEAN 4 &#183; 0 SORRY CORE + EXACT Q</span></a></li>
             <li><a href="#directed-grone-merris"><span class="toc-title">Convex-Hull Dual Frame for Laplacian Eigenvalue Sums</span><span class="toc-meta">2026-12-18 &middot; LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span></a></li>
             <li><a href="#three-switches"><span class="toc-title">Mixed-Width Minimally Unsatisfiable Formulas (Three Switches)</span><span class="toc-meta">2026-12-18 &middot; LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span></a></li>
           </ol>
+          <article class="release" id="one-clock" aria-labelledby="one-clock-title">
+            <p class="release-meta">
+              <span class="tier badge-lean">LEAN 4 &#183; 0 SORRY CORE + EXACT Q</span>
+              <span class="stamp"><time datetime="2026-12-30">2026-12-30</time> &middot; v1.0</span>
+            </p>
+            <h3 class="release-title" id="one-clock-title"><a href="https://github.com/zero-sorry/one-clock">One clock instead of many: pooling memoryless waiting times</a></h3>
+            <p class="byline">David Robinson &middot; <a href="https://orcid.org/0009-0007-5405-8960">ORCID 0009-0007-5405-8960</a></p>
+            <p class="summary">Two machines work through separate finite lists of parts. Each part lasts an independent exponential time at its own rate. A single machine can work through one interleaved list, in a suitable random order that may stop early, for the sum of the two inspection times. The numbers of failed parts from each list then have exactly the same joint distribution as in the two separate inspections. The same holds for infinite sequences that do not explode.</p>
+            <ul class="metrics" aria-label="Key figures"><li>Nine statements checked in Lean 4, including the lattice inequality behind Lemma 10</li><li>109 modules replayed by leanchecker</li><li>989 intervals of Appendix A checked with exact fractions</li><li>17,444 exact rational comparisons for the discrete analogue</li></ul>
+            <div class="boundary boundary-lean" role="note">
+              <p><span class="k">Verification boundary</span></p>
+              <p class="boundary-tier">Lean 4 (0 sorry) Core + Exact Symbolic Q + Written Proofs</p>
+              <p class="boundary-note">Lean 4 checks Theorems 1 to 5 and 7, Lemmas 6 and 9 and the lattice inequality behind Lemma 10 (standard axioms only, 0 sorry, replayed by leanchecker and accepted by six kernels). The application to Brownian motion, the continuous inequality and the monotonicity in Lemma 10, and Lemma 11 have written proofs only. The discrete checks, the probe example and the finite check of Appendix A use exact arithmetic. The other numerical checks use floating point.</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://zerosorry.org/papers/one-clock.pdf">Paper PDF</a>
+              <a class="btn" href="https://github.com/zero-sorry/one-clock">Repository</a>
+              <a class="btn" href="https://github.com/zero-sorry/one-clock/blob/main/PAPER.md">Read Paper</a>
+              <a class="btn btn-mono" href="https://github.com/zero-sorry/one-clock/blob/main/SHA256SUMS">SHA256SUMS</a>
+              <a class="btn btn-report" href="https://github.com/zero-sorry/one-clock/issues/new">Report Error / Reproduction Issue</a>
+            </div>
+            <details class="drawer">
+              <summary>Reproduce &amp; Cite</summary>
+              <div class="drawer-body">
+                <div class="plate">
+                  <div class="plate-head">
+                    <span class="k">Reproduction command</span>
+                    <button class="copy" type="button" data-copy="one-clock-repro" aria-live="polite" hidden>Copy</button>
+                  </div>
+                  <pre class="cmd"><code id="one-clock-repro">python3 -m venv .venv &amp;&amp; . .venv/bin/activate &amp;&amp; pip install numpy scipy mpmath &amp;&amp; (cd lean &amp;&amp; lake exe cache get) &amp;&amp; python verify/run_all.py --all</code></pre>
+                </div>
+                <p class="plate-note">Run it in a clone of the repository. Compare the files against <code>SHA256SUMS</code> to confirm the version.</p>
+                <div class="plate">
+                  <div class="plate-head">
+                    <span class="k">BibTeX</span>
+                    <button class="copy" type="button" data-copy="one-clock-bib" aria-live="polite" hidden>Copy</button>
+                  </div>
+                  <pre><code id="one-clock-bib">@misc{robinson2026_one_clock,
+  author       = {David Robinson},
+  title        = {One clock instead of many: pooling memoryless waiting times},
+  year         = {2026},
+  note         = {Version 1.0, Zero-Sorry Research; ORCID: 0009-0007-5405-8960},
+  howpublished = {\url{https://github.com/zero-sorry/one-clock}}
+}</code></pre>
+                </div>
+              </div>
+            </details>
+          </article>
           <article class="release" id="directed-grone-merris" aria-labelledby="directed-grone-merris-title">
             <p class="release-meta">
               <span class="tier badge-lean">LEAN 4 &#183; 0 SORRY + DUAL VERIFIED</span>
@@ -564,6 +613,7 @@ var { font-family: var(--serif); font-style: italic; }
                 <li><span>Include a small example or the command you ran.</span></li>
               </ol>
               <ul class="band-links">
+                  <li><a href="https://github.com/zero-sorry/one-clock/issues/new">Open an issue: One clock instead of many</a></li>
                   <li><a href="https://github.com/zero-sorry/directed-grone-merris/issues/new">Open an issue: Convex-Hull Dual Frame for Laplacian Eigenvalue Sums</a></li>
                   <li><a href="https://github.com/zero-sorry/three-switches/issues/new">Open an issue: Mixed-Width Minimally Unsatisfiable Formulas (Three Switches)</a></li>
               </ul>
